@@ -14,7 +14,8 @@ export default function Header() {
             priority
             /> */}
 
-            <h1>BAZAAR</h1>
+            <h1 className="text-3xl m-0 p-0" style={{lineHeight: '1.87rem'}}
+            >BAZAAR</h1>
         </div>
     );
 }

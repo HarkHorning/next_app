@@ -11,18 +11,23 @@ const Listings: React.FC<Props> = ({ props }) => {
     // const {tempList} = props;
 
     return (
-        <div>
-            <h2>Listings:</h2>
-            <ul className="flex-col gap-2">
-                {props.map((props) => (
-                    <li key={props.id}>
-                        <div className="flex gap-1 border border-amber-500 w-xl">
-                            <h3 className="">{props.name}</h3>
-                            {props.price}
-                        </div>
-                    </li>
-                ))}
-            </ul>
+        <div className="w-full flex justify-center">
+            <div className="w-full flex-col pt-4">
+                <h1 className="py-2">Listings:</h1>
+                <ul className="grid grid-cols-3 gap-2">
+                    {props.map((props) => (
+                        <li key={props.id}>
+                            <div 
+                            className="flex-col gap-1 border rounded-sm border-amber-500
+                                px-2 py-2"
+                            >
+                                <h2 className="text-xl">{props.name}</h2>
+                                <p>${props.price}</p>
+                            </div>
+                        </li>
+                    ))}
+                </ul>
+            </div>
         </div>
     )
 }
