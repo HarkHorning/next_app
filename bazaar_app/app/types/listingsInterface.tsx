@@ -1,7 +1,8 @@
 export interface ListingsInterface {
-    id: number,
-    name: string,
-    vendorName: string,
-    price: number,
+    id?: number,
+    productName: string,
+    productPrice: number,
+    description?: string,
+    productRating?: number,
     imageURL?: string
 }
