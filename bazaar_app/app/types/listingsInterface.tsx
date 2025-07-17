@@ -1,3 +1,4 @@
+
 export interface ListingsInterface {
     id?: number,
     productName: string,

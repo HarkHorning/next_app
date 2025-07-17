@@ -5,6 +5,7 @@ import NavBar from "./NavBar";
 import Listings from "./Listings";
 import { ListingsInterface } from "../types/listingsInterface";
 import FeatureBanner from "./FeatureBanner";
+import SubNavBar from "./SubNavBar";
 
 
 // const getListings = async () => {
@@ -34,7 +35,7 @@ const DefaultLayout: React.FC = () => {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
             const data: ListingsInterface[] = await response.json();
-            setListings(data);
+            setListings(data._embedded.products);
         } catch (err: any) {
             setError(err.message);
         } finally {
@@ -45,30 +46,6 @@ const DefaultLayout: React.FC = () => {
         fetchItems();
     }, []);
 
-    // setListings(listings)
-
-    if (Array.isArray(listings)) {
-        listings.forEach(listing => {
-            // Process each listing
-            console.log(listing.productName);
-    });
-    } else {
-        console.error("listings is not an array:", listings);
-    }
-
-    // listings.keys.forEach((listing: ListingsInterface) => {
-    //     console.log(listing.productName)
-    // })
-
-    const tempList: ListingsInterface[] = [
-        {id: 1, productName: "Cup", description: "Bill Johnson", productPrice: 32.27}, 
-        {id: 2, productName: "Candle", description: "Bill Billson", productPrice: 12.78}, 
-        {id: 3, productName: "Sword", description: "Larry David", productPrice: 894.32},
-        {id: 4, productName: "Spear", description: "Larry David", productPrice: 426.11},
-        {id: 5, productName: "Wagon", description: "Larry David", productPrice: 1230.76},
-        {id: 6, productName: "Egg", description: "Larry David", productPrice: 211.30}
-    ];
-
     
     if (loading) return <p>Loading items...</p>;
     if (error) return <p>Error: {error}</p>;
@@ -78,11 +55,13 @@ const DefaultLayout: React.FC = () => {
 
             <NavBar />
 
+            <SubNavBar />
+
             <div className="w-11/12">
 
             <FeatureBanner props={"temp"} />
 
-            <Listings props={tempList}/>
+            <Listings props={listings}/>
 
             </div>
 

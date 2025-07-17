@@ -7,7 +7,7 @@ interface Context {
 const SearchBar: React.FC<Context> = ({props}) => {
 
     return (
-        <form className="w-1/2 flex gap-2">
+        <form className="w-1/2 flex gap-3">
             <input 
             className="w-full border border-amber-500 rounded-sm px-2 py-1"
             type="text" 
