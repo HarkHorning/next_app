@@ -1,5 +1,6 @@
 import React from "react";
 import { CustomersInterface } from "../types/customerInterface";
+import Link from "next/link";
 
 interface Props {
   customer: CustomersInterface;
@@ -16,7 +17,10 @@ const UserInfo: React.FC<Props> = ({ customer }) => {
 
                 <ul className="flex gap-2">
 
-                    <div className="w-32 h-32 rounded-full bg-amber-500"></div>
+                    <img 
+                    src={`${customer.avatar_URL}`} 
+                    alt="  Avatar"
+                    className="w-32 h-32 rounded-full bg-amber-100" />
                     
                     <div className="grid px-4">
                         <p className="px-1"></p>
@@ -28,6 +32,9 @@ const UserInfo: React.FC<Props> = ({ customer }) => {
 
                 <p className="py-2">Phone number: {customer.phone}</p>
                 <p className="py-2">Address: {customer.address}</p>
+
+                <Link href="/customer/login" className="py-2 pr-2 font-bold">Login</Link>
+                <Link href="/customer/signup" className="py-2 font-bold">Sign up</Link>
             </div>
         </div>
     )
