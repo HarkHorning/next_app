@@ -1,3 +1,4 @@
+import Link from "next/link";
 
 
 export default function Header() {
@@ -14,8 +15,10 @@ export default function Header() {
             priority
             /> */}
 
-            <h1 className="text-3xl m-0 p-0" style={{lineHeight: '1.87rem'}}
-            >BAZAAR</h1>
+            <Link 
+            href={'/'} 
+            className="text-3xl m-0 p-0" style={{lineHeight: '1.87rem'}}
+            >BAZAAR</Link>
         </div>
     );
 }
