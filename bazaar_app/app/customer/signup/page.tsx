@@ -95,6 +95,14 @@ const Login: React.FC = () => {
                     type="submit" 
                     className="w-full border rounded-full py-0.5 my-1">Create</button>
 
+                    <div className="flex gap-1">
+                        <p className="text-sm">Already have an account? </p> 
+                        <a 
+                            className="text-sm underline text-blue-700"
+                            href="/customer/login">
+                                Login.</a>
+                    </div>
+
                 </form>
             
             </div>

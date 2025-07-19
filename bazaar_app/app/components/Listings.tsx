@@ -1,4 +1,8 @@
+"use client"
+
 import React from "react";
+
+import { useRouter } from "next/navigation";
 
 import { ListingsInterface } from "../types/listingsInterface";
 
@@ -8,9 +12,7 @@ interface Props {
 
 const Listings: React.FC<Props> = ({ props }) => {
 
-    const goToProduct = (id: number) => {
-        alert(`Product id: ${id}`) // temporary
-    }
+    const router = useRouter();
 
     return (
         <div className="w-full flex justify-center">
@@ -20,9 +22,9 @@ const Listings: React.FC<Props> = ({ props }) => {
                 <ul className="grid_custom gap-2">
                     {props.map((prop) => (
                         <a 
-                        key={prop.id} 
-                        onClick={() => goToProduct(prop.id!)}
-                        className="hover:shadow-sm pb-1 border border-gray-100 rounded-sm"
+                            key={prop.id} 
+                            onClick={() => router.push(`/product?id=${prop.id}`)}
+                            className="hover:shadow-sm pb-1 border border-gray-100 rounded-sm"
                         >
                             <div 
                             className="flex-col gap-4"

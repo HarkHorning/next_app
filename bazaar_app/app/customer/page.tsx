@@ -9,7 +9,7 @@ import UserInfo from "./UserInfo"
 
 const Customer: React.FC = () => {
 
-    const temp: CustomersInterface = {userName: "", firstName: ""};
+    const temp: CustomersInterface = {username: "", firstName: ""};
 
     const [customer, setCustomer] = useState<CustomersInterface>(temp);
     const [loading, setLoading] = useState<boolean>(true);

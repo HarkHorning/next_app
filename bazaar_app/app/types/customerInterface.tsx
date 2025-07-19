@@ -6,5 +6,6 @@ export interface CustomersInterface {
     lastName?: string,
     phone?: string,
     address?: string,
-    avatar_URL?: string
+    avatar_URL?: string,
+    state?: string
 }
