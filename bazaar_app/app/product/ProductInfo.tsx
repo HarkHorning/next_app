@@ -2,27 +2,24 @@
 
 import React, {useEffect, useState} from "react"
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 import { ProductInterface } from "../types/productInterface";
 
-interface Props {
-  id: string | null;
-} // this will be object
+const ProductInfo: React.FC = () => {
 
-const ProductInfo: React.FC<Props> = ({ id }) => {
+    const searchParams = useSearchParams();
+    const id = searchParams.get('id');
 
     const [product, setProduct] = useState<ProductInterface>();
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
-
-    const productId: string | null = id;
     
     useEffect(() => {
         const fetchItems = async () => {
           try {
 
-              const response = await fetch(`http://localhost:8080/api/product/getbyid?id=3`);
+              const response = await fetch(`http://localhost:8080/api/product/getbyid?id=${id}`);
 
               if (!response.ok) {
                   throw new Error(`HTTP error! status: ${response.status}`);
@@ -39,14 +36,46 @@ const ProductInfo: React.FC<Props> = ({ id }) => {
         fetchItems();
     }, []);
 
-    console.log(product?.description)
   
     if (loading) return <p>Loading items...</p>;
     if (error) return <p>Error: {error}</p>;
 
     return (
-        <div>
-            {product?.productName}
+        <div className="w-full flex-col justify-items-center mt-8">
+            
+
+            <div className="w-max py-8 flex gap-4">
+                
+                <div className="">
+
+                    <img 
+                    src={"https://picsum.photos/200/300?grayscale"} 
+                    alt="  Avatar"
+                    className="w-52 h-52 bg-amber-200" />
+
+                </div>
+
+                <div className="flex-col">
+
+                    <h1 className="py-2 text-2xl">{product?.productName}</h1>
+
+                    <p className="py-2">{product?.productRating}/5 stars</p>
+
+                    <p className="py-2">{product?.description}</p>
+
+                    <div className="flex gap-2">
+
+                        <p className="py-2">${product?.productPrice}</p>
+
+                        <button className="border rounded-md px-2 py-0.5">Add to cart</button>
+
+                        <button className="border rounded-md px-2 py-0.5">Buy now</button>
+
+                    </div>
+
+                </div>
+
+            </div>
         </div>
     )
 }

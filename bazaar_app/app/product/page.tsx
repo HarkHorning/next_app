@@ -1,34 +1,28 @@
 "use client"
 
-import React, {useEffect, useState} from "react"
-
-import { useSearchParams  } from "next/navigation";
+import React from "react"
 
 import NavBar from "../components/NavBar";
 import Footer from "../components/Footer";
 import ProductInfo from "./ProductInfo";
 
-const Product = () => {
-
-    const searchParams = useSearchParams();
-    const id = searchParams.get('id');
-
+const Product: React.FC = () => {
+    
+    
     return (
-    <div className="font-sans flex-col items-center justify-items-center min-h-screen p-4 sm:p-6">
-      <main className="w-full flex-col justify-items-center">
+        <div className="font-sans flex flex-col items-center justify-between min-h-screen p-4 sm:p-6">
 
-        <NavBar />
+            <NavBar />
 
-        <div className="w-11/12">
-        
-            <ProductInfo props={id} />
+            <div className="w-11/12">
+            
+                <ProductInfo />
+
+            </div>
+
+            <Footer />
 
         </div>
-
-        <Footer />
-
-      </main>
-    </div>
     )
 }
 

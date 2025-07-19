@@ -16,20 +16,20 @@ const UserInfo: React.FC<Props> = ({ customer }) => {
 
             <div className="w-max py-8">
 
-                <h1 className="py-2 text-2xl">Account Info:</h1>
-
-                <ul className="flex gap-2">
+                <div className="flex gap-2">
 
                     <img 
-                    src={`${customer.avatar_URL}`} 
+                    src={`https://picsum.photos/200/300?grayscale`} 
                     alt="  Avatar"
-                    className="w-42 h-42 rounded-full bg-amber-100" />
+                    className="w-42 h-42 rounded-full bg-amber-200" />
                     
                     <div className="grid px-4">
                         <p className="px-1"></p>
 
                     </div>
-                </ul>
+                </div>
+
+                <h1 className="py-2 text-2xl">Account Info:</h1>
 
                 <h2 className="py-2">Username: {customer.username}</h2>
                 <p className="py-2">First name: {customer.firstName}</p>

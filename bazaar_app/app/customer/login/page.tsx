@@ -22,8 +22,8 @@ const Login: React.FC = () => {
 
 
     return (
-    <div className="font-sans flex-col items-center justify-items-center min-h-screen p-4 sm:p-6">
-        <main className="w-full flex-col justify-items-center">
+        <div className="font-sans flex flex-col items-center justify-between min-h-screen p-4 sm:p-6">
+
     
             <NavBar />
 
@@ -66,8 +66,8 @@ const Login: React.FC = () => {
 
             <Footer />
 
-        </main>
-    </div>
+
+        </div>
     )
 }
 

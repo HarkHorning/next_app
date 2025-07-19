@@ -29,7 +29,10 @@ const Listings: React.FC<Props> = ({ props }) => {
                             <div 
                             className="flex-col gap-4"
                             >
-                                <div className="h-44 bg-gray-100 pb-4"></div>
+                                <img 
+                                    src={`https://picsum.photos/seed/picsum/200/300`}
+                                    alt="image"
+                                    className="h-44 object-cover w-full bg-gray-100" />
                                 <h2 className="text-xl px-2">{prop.productName}</h2>
                                 <p className="px-2">${prop.productPrice}</p>
                             </div>
