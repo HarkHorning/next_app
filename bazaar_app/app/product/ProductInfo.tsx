@@ -46,12 +46,21 @@ const ProductInfo: React.FC = () => {
 
             <div className="w-max py-8 flex gap-4">
                 
-                <div className="">
+                <div className="flex flex-col gap-2">
 
                     <img 
                     src={"https://picsum.photos/200/300?grayscale"} 
                     alt="  Avatar"
-                    className="w-52 h-52 bg-amber-200" />
+                    className="w-72 h-72 bg-amber-200" />
+
+                    <div className="grid grid-cols-5 gap-1 w-full h-12">
+
+                        <div className="h-full w-full border"></div>
+                        <div className="h-full w-full border"></div>
+                        <div className="h-full w-full border"></div>
+                        <div className="h-full w-full border"></div>
+
+                    </div>
 
                 </div>
 

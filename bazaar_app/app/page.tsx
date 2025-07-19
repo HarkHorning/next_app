@@ -40,22 +40,26 @@ const Home: React.FC = () => {
 
   return (
 
-    <div className="font-sans flex-col items-center justify-items-center min-h-screen p-4 sm:p-6">
+    <div className="font-sans flex-col items-center justify-items-center min-h-screen sm:p-2">
       <main className="w-full flex flex-col items-center justify-between min-h-screen">
 
         <NavBar />
 
         <SubNavBar />
 
-        <div className="w-11/12">
+        <div className="w-11/12 mt-6">
         
           <FeatureBanner props={"temp"} />
 
-          <Listings props={listings}/>
+          <div className="bg-background">
 
-          <Listings props={listings}/>
+            <Listings props={listings}/>
 
-          <Listings props={listings}/>
+            <Listings props={listings}/>
+
+            <Listings props={listings}/>
+
+          </div>
 
         </div>
 

@@ -14,7 +14,7 @@ const UserInfo: React.FC<Props> = ({ customer }) => {
 
             <CustomerNav />
 
-            <div className="w-max py-8">
+            <div className="w-max py-8 px-6 bg-[var(--background_highlight)] shadow-sm">
 
                 <div className="flex gap-2">
 

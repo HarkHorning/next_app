@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #f8f8f8;
+  --background_highlight: #ffffff;
   --foreground: #171717;
 }
 
@@ -14,7 +15,8 @@
 
 /* @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #292929;
+    --background_highlight: #0a0a0a;
     --foreground: #ededed;
   }
 } */
@@ -28,6 +30,7 @@ body {
 .grid_custom {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 @media screen and (max-width: 1500px)  {
@@ -44,6 +47,7 @@ body {
 
 @media screen and (max-width: 1000px) {
   .grid_custom {
+    gap: 6px;
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

@@ -22,12 +22,12 @@ export default function SubNavBar() {
     ]
 
     return (
-        <ul className="w-full flex gap-1 justify-around pt-7 overflow-x-hidden">
+        <ul className="w-full flex gap-1 mt-2 overflow-x-hidden shadow-sm rounded-sm bg-[var(--background_highlight)] ">
             {catagories.map((catagory) => (
                 <button 
                 onClick={() => selectCatagory(catagory.catagoryId)}
                 key={catagory.catagoryId}
-                className="px-2.5 py-1 border-none rounded-sm bg-gray-200 text-sm"
+                className="w-full py-1.5 text-sm text-foreground hover:bg-background"
                 >
                     {catagory.catagoryName}
                 </button>

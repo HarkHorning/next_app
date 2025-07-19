@@ -6,7 +6,7 @@ import SigninCartLinks from "./miniComponents/SigninCartLinks";
 export default function NavBar() {
 
     return (
-        <div className="w-full flex justify-between items-center">
+        <div className="w-full flex justify-between items-center p-4 shadow-sm border-b-gray-50 bg-[var(--background_highlight)]">
 
             <Header />
 
