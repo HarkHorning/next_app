@@ -4,6 +4,7 @@
   --background: #f8f8f8;
   --background_highlight: #ffffff;
   --foreground: #171717;
+  --banner_contrast: rgb(90, 90, 90);
 }
 
 @theme inline {
@@ -15,9 +16,10 @@
 
 /* @media (prefers-color-scheme: dark) {
   :root {
-    --background: #292929;
+    --background: #181818;
     --background_highlight: #0a0a0a;
     --foreground: #ededed;
+    --banner_contrast: rgb(90, 90, 90);
   }
 } */
 

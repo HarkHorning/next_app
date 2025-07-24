@@ -8,12 +8,15 @@ import { ProductInterface } from "../types/productInterface";
 
 const ProductInfo: React.FC = () => {
 
+
     const searchParams = useSearchParams();
     const id = searchParams.get('id');
 
     const [product, setProduct] = useState<ProductInterface>();
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
+    
+
     
     useEffect(() => {
         const fetchItems = async () => {
@@ -36,9 +39,34 @@ const ProductInfo: React.FC = () => {
         fetchItems();
     }, []);
 
+    
+
+    async function addToCart(this: any, prId: string | null) {
+
+        let productId: string = "1";
+        if (prId) {productId = prId}
+
+        try {
+            const response = await fetch(`http://localhost:8080/api/cart/additem?ca_id=1&pr_id=${productId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            });
+
+            const data = await response.json();
+            console.log(data);
+        } catch (error) {
+            console.error('Error adding to cart:', error);
+        }
+
+    }
+
+
   
     if (loading) return <p>Loading items...</p>;
     if (error) return <p>Error: {error}</p>;
+
 
     return (
         <div className="w-full flex-col justify-items-center mt-8">
@@ -76,7 +104,10 @@ const ProductInfo: React.FC = () => {
 
                         <p className="py-2">${product?.productPrice}</p>
 
-                        <button className="border rounded-md px-2 py-0.5">Add to cart</button>
+                        <button 
+                            onClick={() => addToCart(product?.id)}
+                            className="border rounded-md px-2 py-0.5">
+                                Add to cart</button>
 
                         <button className="border rounded-md px-2 py-0.5">Buy now</button>
 
