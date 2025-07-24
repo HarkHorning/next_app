@@ -7,4 +7,4 @@ export interface CartInterface {
     customer?: string,
     cartItems?: ProductInterface[],
     catagory?: string
-}
+} // need to work on this interface
