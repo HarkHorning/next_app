@@ -1,7 +1,7 @@
 
 import Footer from "@/app/components/Footer";
 import NavBar from "@/app/components/NavBar";
-import CartInfo from "@/app/product/CartInfo";
+import CartInfo from "@/app/customer/cart/CartInfo";
 import React from "react"
 
 

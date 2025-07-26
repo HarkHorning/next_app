@@ -1,10 +1,11 @@
 import { CatagoryInterface } from "../types/catagoryInterface"
 
-export default function SubNavBar() {
 
-    const selectCatagory = (id: number) => {
-        alert(id) // temporary
-    }
+export default async function SubNavBar() {
+
+    // const selectCatagory = (id: number) => {
+    //     alert(id) // temporary
+    // }
 
     // make this an array of links passed with id of catagory
 
@@ -25,7 +26,7 @@ export default function SubNavBar() {
         <ul className="w-full flex gap-1 mt-2 overflow-x-hidden shadow-sm rounded-sm bg-[var(--background_highlight)] ">
             {catagories.map((catagory) => (
                 <button 
-                onClick={() => selectCatagory(catagory.catagoryId)}
+                // onClick={() => selectCatagory(catagory.catagoryId)}
                 key={catagory.catagoryId}
                 className="w-full py-1.5 text-sm text-foreground hover:bg-background"
                 >

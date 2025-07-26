@@ -1,12 +1,9 @@
-"use client"
-
-import React from "react"
 
 import NavBar from "../components/NavBar";
 import Footer from "../components/Footer";
 import ProductInfo from "./ProductInfo";
 
-const Product: React.FC = () => {
+export default async function Product() {
     
     
     return (
@@ -25,5 +22,3 @@ const Product: React.FC = () => {
         </div>
     )
 }
-
-export default Product;

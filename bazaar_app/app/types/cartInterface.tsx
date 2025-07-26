@@ -1,3 +1,4 @@
+
 import { ProductInterface } from "./productInterface";
 
 export interface CartInterface {
@@ -6,5 +7,5 @@ export interface CartInterface {
     status?: string,
     customer?: string,
     cartItems?: ProductInterface[],
-    catagory?: string
+    catagory?: string,
 } // need to work on this interface

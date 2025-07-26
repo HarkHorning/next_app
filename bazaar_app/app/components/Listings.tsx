@@ -1,19 +1,23 @@
-"use client"
+// "use client"
 
-import React from "react";
+// import React from "react";
 
-import { useRouter } from "next/navigation";
+// import { useRouter } from "next/navigation";
 
 import { ListingsInterface } from "../types/listingsInterface";
 import Link from "next/link";
 
-interface Props {
-  props: ListingsInterface[];
-}
 
-const Listings: React.FC<Props> = ({ props }) => {
+export default async function Listings() {
 
-    const router = useRouter();
+    const response = await fetch('http://localhost:8080/api/products');
+      
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    const data: ListingsInterface[] = await response.json();
+
+    const listings = data._embedded.products;
 
     return (
         <div className="w-full flex justify-center">
@@ -28,10 +32,10 @@ const Listings: React.FC<Props> = ({ props }) => {
                 </div>
 
                 <ul className="grid_custom p-4 bg-[var(--background_highlight)] shadow-sm">
-                    {props.map((prop) => (
-                        <a 
+                    {listings.map((prop: any) => (
+                        <Link 
                             key={prop.id} 
-                            onClick={() => router.push(`/product?id=${prop.id}`)}
+                            href={`/product?id=${prop.id}`}
                             className="hover:shadow-md pb-1 rounded-md bg-[var(--background_highlight)] "
                         >
                             <div 
@@ -48,12 +52,10 @@ const Listings: React.FC<Props> = ({ props }) => {
                                     <p className="px-2">${prop.productPrice}</p>
                                 </div>
                             </div>
-                        </a>
+                        </Link>
                     ))}
                 </ul>
             </div>
         </div>
     )
 }
-
-export default Listings;
