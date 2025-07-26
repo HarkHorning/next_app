@@ -1,0 +1,42 @@
+
+import { CartInterface } from "@/app/types/cartInterface";
+import { CustomersInterface } from "@/app/types/customerInterface";
+
+
+export const universalCustomerId: string = "2";
+
+export async function userInfo(id: string) {
+
+    let customer: CustomersInterface = {};
+
+    try {
+
+        const res = await fetch(`http://localhost:8080/api/customer/self?id=${id}`);
+            // if (!res.ok) {
+            //     throw new Error(`HTTP error! status: ${res.status}`)
+            // }
+        customer = await res.json();
+
+    } catch (error) {
+        console.log("ERROR for function userInfo: ", error);
+    }
+    
+    return customer;
+}
+
+export async function userCart(id: string) {
+
+    let cart: CartInterface = {};
+
+    try {
+
+        const res = await fetch(`http://localhost:8080/api/cart/cartbyuserid?id=${id}`);
+
+        cart = await res.json();
+
+    } catch (error) {
+        console.log("ERROR for function userCart: ", error);
+    }
+
+    return cart;
+}

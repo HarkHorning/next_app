@@ -1,6 +1,4 @@
-"use client"
-
-import React, {useEffect, useState} from "react";
+// import React, {useEffect, useState} from "react";
 
 import FeatureBanner from "./components/FeatureBanner";
 import Footer from "./components/Footer";
@@ -10,33 +8,7 @@ import SubNavBar from "./components/SubNavBar";
 import { ListingsInterface } from "./types/listingsInterface";
 
 
-const Home: React.FC = () => {
-
-  const [listings, setListings] = useState<ListingsInterface[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
-  
-  useEffect(() => {
-      const fetchItems = async () => {
-        try {
-            const response = await fetch('http://localhost:8080/api/products');
-            
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-            const data: ListingsInterface[] = await response.json();
-            setListings(data._embedded.products);
-        } catch (err: any) {
-            setError(err.message);
-        } finally {
-            setLoading(false);
-        }
-      };
-      fetchItems();
-  }, []);
-  
-  if (loading) return <p>Loading items...</p>;
-  if (error) return <p>Error: {error}</p>;
+export default async function Home() {  
 
   return (
 
@@ -53,11 +25,11 @@ const Home: React.FC = () => {
 
           <div className="bg-background">
 
-            <Listings props={listings}/>
+            <Listings />
 
-            <Listings props={listings}/>
+            <Listings />
 
-            <Listings props={listings}/>
+            <Listings />
 
           </div>
 
@@ -69,5 +41,3 @@ const Home: React.FC = () => {
     </div>
   );
 }
-
-export default Home;

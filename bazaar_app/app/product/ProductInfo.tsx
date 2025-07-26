@@ -5,6 +5,8 @@ import React, {useEffect, useState} from "react"
 import { useRouter, useSearchParams } from "next/navigation";
 
 import { ProductInterface } from "../types/productInterface";
+import { CartInterface } from "../types/cartInterface";
+import { universalCustomerId, userCart, userInfo } from "@/api/apiLib";
 
 const ProductInfo: React.FC = () => {
 
@@ -43,11 +45,12 @@ const ProductInfo: React.FC = () => {
 
     async function addToCart(this: any, prId: string | null) {
 
+        const uniCustId: string = universalCustomerId;
         let productId: string = "1";
         if (prId) {productId = prId}
 
         try {
-            const response = await fetch(`http://localhost:8080/api/cart/additem?ca_id=1&pr_id=${productId}`, {
+            const response = await fetch(`http://localhost:8080/api/cart/additem?ca_id=${uniCustId}&pr_id=${productId}`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
