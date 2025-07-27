@@ -31,20 +31,20 @@ export default async function Listings() {
 
                 </div>
 
-                <ul className="grid_custom p-4 bg-[var(--background_highlight)] shadow-sm">
+                <ul className="grid_custom p-6 bg-[var(--background_highlight)] shadow-sm">
                     {listings.map((prop: any) => (
                         <Link 
                             key={prop.id} 
                             href={`/product?id=${prop.id}`}
-                            className="hover:shadow-md pb-1 rounded-md bg-[var(--background_highlight)] "
+                            className="hover:shadow-lg shadow-sm p-2 rounded-md bg-[var(--background_highlight)] "
                         >
                             <div 
                             className="flex flex-col gap-2"
                             >
                                 <img 
-                                    src={`https://picsum.photos/seed/picsum/200/300`}
+                                    src={`${prop?.productURL}`}
                                     alt="image"
-                                    className="h-56 object-cover w-full bg-gray-100 rounded-md" />
+                                    className=" object-cover w-full bg-gray-100 rounded-md" />
                                 
                                 <h2 className="text-xl px-2">{prop.productName}</h2>
 

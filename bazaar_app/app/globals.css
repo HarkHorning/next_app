@@ -31,8 +31,9 @@ body {
 
 .grid_custom {
   display: grid;
+  grid-template-rows: 1fr;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 0.5rem;
 }
 
 @media screen and (max-width: 1500px)  {
@@ -49,7 +50,7 @@ body {
 
 @media screen and (max-width: 1000px) {
   .grid_custom {
-    gap: 6px;
+    gap: 4px;
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

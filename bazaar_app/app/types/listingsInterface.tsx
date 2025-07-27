@@ -5,5 +5,5 @@ export interface ListingsInterface {
     productPrice: number,
     description?: string,
     productRating?: number,
-    imageURL?: string
+    productURL?: string
 }
