@@ -10,7 +10,7 @@ export default async function NavBar() {
 
             <Header />
 
-            <SearchBar props={"temp"}/>
+            <SearchBar />
 
             <SigninCartLinks />
 

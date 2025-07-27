@@ -50,6 +50,7 @@ const ProductInfo: React.FC = () => {
         if (prId) {productId = prId}
 
         try {
+            
             const response = await fetch(`http://localhost:8080/api/cart/additem?ca_id=${uniCustId}&pr_id=${productId}`, {
                 method: 'POST',
                 headers: {
@@ -80,7 +81,7 @@ const ProductInfo: React.FC = () => {
                 <div className="flex flex-col gap-2">
 
                     <img 
-                    src={"https://picsum.photos/200/300?grayscale"} 
+                    src={`${product?.productURL}`} 
                     alt="  Avatar"
                     className="w-72 h-72 bg-amber-200" />
 

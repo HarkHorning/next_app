@@ -14,11 +14,11 @@ export default async function UserInfo() {
         
         <div className="w-full flex-col justify-items-center mt-8">
 
+            <CustomerNav />
+
             <div className="w-max m-8 p-8 border rounded-md border-gray-100 bg-[var(--background_highlight)] shadow-sm">
 
-                <CustomerNav />
-
-                <div className="w-max py-8 px-6 bg-[var(--background_highlight)] shadow-sm">
+                <div className="w-max py-8 px-6 bg-[var(--background_highlight)] shadow-md">
 
                     <div className="flex gap-2">
 

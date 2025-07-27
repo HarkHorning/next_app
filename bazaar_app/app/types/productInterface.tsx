@@ -5,5 +5,5 @@ export interface ProductInterface {
     productPrice?: number,
     description?: string,
     productRating?: number,
-    imageURL?: string
+    productURL?: string
 }
