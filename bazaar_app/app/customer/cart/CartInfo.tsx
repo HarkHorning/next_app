@@ -6,6 +6,7 @@ import { CartInterface } from "../../types/cartInterface";
 import Link from "next/link";
 import { ProductInterface } from "@/app/types/productInterface";
 import RemoveProductBTN from "./RemoveProductBTN";
+import ChangeQuantity from "./ChangeQuantity";
 
 export default async function CartInfo() {
 
@@ -22,54 +23,49 @@ export default async function CartInfo() {
         })
     }
 
-    // async function addToCart(prId: string | null) {
-        
-    //     const uniCustId: string = universalCustomerId;
-    //     let productId: string = "1";
-    //     if (prId) {productId = prId}
-
-    //     try {
-            
-    //         const response = await fetch(`http://localhost:8080/api/cart/additem?ca_id=${uniCustId}&pr_id=${productId}`, {
-    //             method: 'POST',
-    //             headers: {
-    //                 'Content-Type': 'application/json',
-    //             }
-    //         });
-
-    //     } catch (error) {
-    //         console.error('Error removeing product from cart:', error);
-    //     }
-    // }
 
     
     return (
-        <div className="w-max flex-col justify-items-center mt-8 pb-2">
+        <div className="w-full p-4">
 
-            <p>Cart items</p>
-            <p>Cart total price ${total}</p>
+            <h1 className="text-lg font-bold">Cart items</h1>
 
-            <ul className="py-2">
-                {items.map((item) => (
+            <div className="max-w-3/5 flex-col justify-items-start pb-2 shadow-md p-4">
 
-                    <Link 
-                        key={item.id}
-                        href={`/product?id=${item.id}`}>
+                <div className="w-full flex justify-between items-center">
+                    <p>Total price: ${total}</p>
+                    <button className="border rounded-md px-2 py-0.5">Buy now</button>
+                </div>
 
-                        <div className="py-2 px-2 my-1 border-1 border-gray-300">
+                <ul className="py-2">
+                    {items.map((item) => (
 
-                            <p>{item.product.productName}</p>
-                            <p>{item.product.description}</p>
+                        <Link 
+                            key={item.id}
+                            href={`/product?id=${item.id}`}
+                            className="flex p-2 pr-4">
 
-                            <RemoveProductBTN productId={item.product.id}/>
+                            <div className="w-full rounded-l-sm py-2 px-2 my-1 border-1 border-gray-300">
 
-                        </div>
-                    </Link>
-            
-            ))}</ul>
+                                <h1 className="text-lg font-bold">{item.product.productName}</h1>
+                                <p>{item.product.description}</p>
 
-            <button className="border rounded-md px-2 py-0.5">Buy now</button>
+                                <div className="flex items-center gap-2">
 
+                                    <RemoveProductBTN productId={item.product.id}/>
+
+                                    <ChangeQuantity productId={item.product.id}/>
+
+                                </div>
+
+                            </div>
+
+                            <img className="max-w-32 max-h-32" src={`${item.product?.productURL}`}  alt="" />
+                        </Link>
+                
+                ))}</ul>
+
+            </div>
         </div>
     )
 }

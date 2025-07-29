@@ -14,12 +14,12 @@ export default function CustomerNav() {
 
             <Link 
                 href="/customer/login" 
-                className="py-0.5 px-2 pr-2 rounded-sm inset-shadow-sm inset-shadow-blue-300 bg-blue-400 shadow-lg text-white">
+                className="py-0.5 px-2 pr-2 font-bold rounded-sm inset-shadow-sm inset-shadow-blue-300 bg-blue-400 shadow-lg text-white hover:inset-shadow-blue-400 hover:shadow-none">
                     Login</Link>
 
             <Link 
                 href="/customer/signup" 
-                className="py-0.5 px-2 rounded-sm inset-shadow-sm inset-shadow-blue-300 bg-blue-400 shadow-lg text-white">
+                className="py-0.5 px-2 font-bold rounded-sm inset-shadow-sm inset-shadow-blue-300 bg-blue-400 shadow-lg text-white hover:inset-shadow-blue-400 hover:shadow-none">
                     Sign up</Link>
 
         </div>

@@ -34,7 +34,7 @@ export default function RemoveProductBTN({ productId }: Props) {
     return (
         <button        
             onClick={() => addToCart()}
-            className="text-red-800">X
+            className="mt-1 font-bold text-red-800 hover:text-white hover:shadow-none hover:bg-red-600  flex border-1 border-gray-300 shadow-md px-2 rounded-md">X
 
         </button>
     )
