@@ -23,7 +23,7 @@ export default async function Home() {
         
           <FeatureBanner props={"temp"} />
 
-          <div className="bg-background">
+          <div className="">
 
             <Listings />
 

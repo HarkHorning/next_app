@@ -22,10 +22,10 @@ const SearchBar: React.FC = () => {
     return (
         <form 
             onSubmit={startSearch} 
-            className="w-1/2 flex gap-3">
+            className="w-1/2 flex ">
 
             <input 
-                className="w-full border border-amber-500 rounded-sm px-2 py-1"
+                className="w-full border border-amber-500 rounded-l-sm px-2 py-1"
                 type="text" 
                 name="filter" 
                 id="filter" 
@@ -34,7 +34,8 @@ const SearchBar: React.FC = () => {
                 placeholder="What are you looking for?"/>
 
             <button 
-                type="submit">Search</button>
+                type="submit"
+                className="bg-amber-600 px-2 text-white font-bold rounded-r-sm">Search</button>
 
         </form>
     )

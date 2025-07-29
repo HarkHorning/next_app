@@ -3,8 +3,8 @@
 :root {
   --background: #f8f8f8;
   --background_highlight: #ffffff;
-  --foreground: #171717;
-  --banner_contrast: rgb(90, 90, 90);
+  --foreground: #392424;
+  --banner_contrast: rgb(62, 62, 62);
 }
 
 @theme inline {
