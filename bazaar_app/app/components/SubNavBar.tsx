@@ -28,7 +28,7 @@ export default async function SubNavBar() {
                 <button 
                 // onClick={() => selectCatagory(catagory.catagoryId)}
                 key={catagory.catagoryId}
-                className="w-full rounded-sm py-1.5 text-sm text-foreground hover:bg-background hover:shadow-none shadow-md bg-[var(--background_highlight)]"
+                className="w-full rounded-sm py-1.5 text-sm text-foreground hover:bg-background hover:shadow-none shadow-md bg-gray-100/30 font-semibold"
                 >
                     {catagory.catagoryName}
                 </button>

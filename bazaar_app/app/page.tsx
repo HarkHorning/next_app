@@ -12,32 +12,38 @@ export default async function Home() {
 
   return (
 
-    <div className="font-sans flex-col items-center justify-items-center min-h-screen sm:p-2">
-      <main className="w-full flex flex-col items-center justify-between min-h-screen">
+    <div className="font-sans 
+      bg-[url('../public/women-beach.png')] bg-no-repeat bg-top bg-contain ">
+          
+      <div className="sm:p-2 flex-col items-center justify-items-center min-h-screen
+        bg-gradient-to-b from-gray-900/15 from-20% to-[var(--background)] to-35%">
 
-        <NavBar />
+        <main className="w-full flex flex-col items-center justify-between min-h-screen ">
 
-        <SubNavBar />
+          <NavBar />
 
-        <div className="w-11/12 mt-6">
-        
-          <FeatureBanner props={"temp"} />
+          <SubNavBar />
 
-          <div className="">
+          <div className="w-11/12 mt-6">
+          
+            <FeatureBanner props={"temp"} />
 
-            <Listings />
+            <div className="">
 
-            <Listings />
+              <Listings />
 
-            <Listings />
+              <Listings />
+
+              <Listings />
+
+            </div>
 
           </div>
 
-        </div>
+          <Footer />
 
-        <Footer />
-
-      </main>
+        </main>
+      </div>
     </div>
   );
 }
