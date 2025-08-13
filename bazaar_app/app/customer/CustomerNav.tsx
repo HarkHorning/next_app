@@ -1,4 +1,5 @@
 import Link from "next/link";
+import VendorBTN from "./VendorBTN";
 
 
 export default function CustomerNav() {
@@ -6,6 +7,8 @@ export default function CustomerNav() {
     return (
         
         <div className="w-full flex justify-end gap-2">
+
+            <VendorBTN />
 
             <Link 
                 href="/customer/signup" 

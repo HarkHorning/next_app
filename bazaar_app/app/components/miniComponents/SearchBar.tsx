@@ -25,7 +25,7 @@ const SearchBar: React.FC = () => {
             className="w-1/2 flex ">
 
             <input 
-                className="w-full border border-amber-500 rounded-l-sm px-2 py-1"
+                className="w-full border border-amber-500 border-r-0 rounded-l-sm px-2 py-1"
                 type="text" 
                 name="filter" 
                 id="filter" 
@@ -35,7 +35,11 @@ const SearchBar: React.FC = () => {
 
             <button 
                 type="submit"
-                className="bg-amber-600 px-2 text-white font-bold rounded-r-sm">Search</button>
+                className="px-2 py-0.5 text-white font-bold rounded-r-sm border border-amber-500 border-l-0">
+                    <svg height="35" width="35" xmlns="http://www.w3.org/2000/svg" className="">
+                        <image height="35" width="35" href="search_box.svg" />
+                    </svg>
+                </button>
 
         </form>
     )

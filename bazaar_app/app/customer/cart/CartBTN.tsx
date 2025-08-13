@@ -15,7 +15,7 @@ export default async function CartBTN() {
     })
 
     return (
-        <Link href="/customer/cart" className="mx-2 relative hover:shadow-none hover:bg-amber-50 border-1 border-gray-300 shadow-md px-2 rounded-md">
+        <Link href="/customer/cart" className="mx-2 relative hover:shadow-none hover:bg-amber-50 border-1 border-gray-300 shadow-md px-2 rounded-md hover:border-gray-300">
             <div className="">
                 <svg height="35" width="35" xmlns="http://www.w3.org/2000/svg" className="">
                     <image height="35" width="35" href="Cart.svg" />
