@@ -15,13 +15,9 @@ export default async function CartBTN() {
     })
 
     return (
-        <Link href="/customer/cart" className="mx-2 relative hover:shadow-none hover:bg-amber-50 border-1 border-gray-300 shadow-md px-2 rounded-md hover:border-gray-300">
-            <div className="">
-                <svg height="35" width="35" xmlns="http://www.w3.org/2000/svg" className="">
-                    <image height="35" width="35" href="Cart.svg" />
-                </svg>
-            </div>
-            <div className="absolute left-1/2 -translate-x-1/2 -top-0.75 text-xl font-bold text-amber-600 hover:font-extrabold hover:text-black">
+        <Link href="/customer/cart" className="mx-2 flex items-center gap-1.5">
+            <p className="text-sm text-background font-semibold hover:underline">Cart</p>
+            <div className="text-md font-bold text-white">
                 {total}
             </div>
         </Link>

@@ -1,6 +1,6 @@
 
-import CartBTN from "@/app/customer/cart/CartBTN";
-import UserBTN from "@/app/customer/UserBTN";
+import CartBTN from "@/app/components/buttons/CartBTN";
+import UserBTN from "@/app/components/buttons/UserBTN";
 
 export default async function SigninCartLinks() {
 

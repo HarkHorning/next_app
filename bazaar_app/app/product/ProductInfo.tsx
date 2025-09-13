@@ -7,6 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { ProductInterface } from "../types/productInterface";
 import { CartInterface } from "../types/cartInterface";
 import { universalCustomerId, userCart, userInfo } from "@/api/apiLib";
+import AddToCart from "../components/buttons/AddToCart";
 
 const ProductInfo: React.FC = () => {
 
@@ -43,28 +44,28 @@ const ProductInfo: React.FC = () => {
 
     
 
-    async function addToCart(this: any, prId: string | null) {
+    // async function addToCart(this: any, prId: string | null) {
 
-        const uniCustId: string = universalCustomerId;
-        let productId: string = "1";
-        if (prId) {productId = prId}
+    //     const uniCustId: string = universalCustomerId;
+    //     let productId: string = "1";
+    //     if (prId) {productId = prId}
 
-        try {
+    //     try {
             
-            const response = await fetch(`http://localhost:8080/api/cart/additem?ca_id=${uniCustId}&pr_id=${productId}`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                }
-            });
+    //         const response = await fetch(`http://localhost:8080/api/cart/additem?ca_id=${uniCustId}&pr_id=${productId}`, {
+    //             method: 'POST',
+    //             headers: {
+    //                 'Content-Type': 'application/json',
+    //             }
+    //         });
 
-            const data = await response.json();
-            console.log(data);
-        } catch (error) {
-            console.error('Error adding to cart:', error);
-        }
+    //         const data = await response.json();
+    //         console.log(data);
+    //     } catch (error) {
+    //         console.error('Error adding to cart:', error);
+    //     }
 
-    }
+    // }
 
 
   
@@ -108,10 +109,7 @@ const ProductInfo: React.FC = () => {
 
                         <p className="py-2">${product?.productPrice}</p>
 
-                        <button 
-                            onClick={() => addToCart(product?.id)}
-                            className="border rounded-md px-2 py-0.5">
-                                Add to cart</button>
+                        <AddToCart data={product?.id}/>
 
                         <button className="border rounded-md px-2 py-0.5">Buy now</button>
 

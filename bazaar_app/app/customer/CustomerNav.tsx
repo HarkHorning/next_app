@@ -1,5 +1,5 @@
 import Link from "next/link";
-import VendorBTN from "./VendorBTN";
+import VendorBTN from "../components/buttons/VendorBTN";
 
 
 export default function CustomerNav() {

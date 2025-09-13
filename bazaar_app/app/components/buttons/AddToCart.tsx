@@ -1,0 +1,44 @@
+"use client"
+
+import { universalCustomerId } from "@/api/apiLib";
+
+interface prodId {
+    data: string
+}
+
+const addToCart: React.FC<prodId> = ({ data }) => {
+
+    const prodId: string = data;
+
+    async function add() {
+
+        const uniCustId: string = universalCustomerId;
+        let productId: string = "1";
+        if (prodId) {productId = prodId}
+
+        try {
+            
+            const response = await fetch(`http://localhost:8080/api/cart/additem?ca_id=${uniCustId}&pr_id=${productId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            });
+
+            const data = await response.text();
+            alert(data);
+        } catch (error) {
+            console.error('Error adding to cart:', error);
+        }
+
+    }
+
+    return (
+        <button 
+            onClick={() => add()} className="border rounded-md px-2 py-0.5">
+                Add to cart
+        </button>
+    )
+}
+
+export default addToCart;
