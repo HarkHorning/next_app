@@ -5,8 +5,9 @@ import { userCart, universalCustomerId } from "@/api/apiLib";
 import { CartInterface } from "../../types/cartInterface";
 import Link from "next/link";
 import { ProductInterface } from "@/app/types/productInterface";
-import RemoveProductBTN from "./RemoveProductBTN";
+import RemoveProductBTN from "../../components/buttons/RemoveProductBTN";
 import ChangeQuantity from "./ChangeQuantity";
+import BuyCartBTN from "@/app/components/buttons/BuyCartBTN";
 
 export default async function CartInfo() {
 
@@ -34,7 +35,7 @@ export default async function CartInfo() {
 
                 <div className="w-full flex justify-between items-center">
                     <p>Total price: ${total}</p>
-                    <button className="border rounded-md px-2 py-0.5">Buy now</button>
+                    <BuyCartBTN />
                 </div>
 
                 <ul className="py-2">
@@ -57,7 +58,6 @@ export default async function CartInfo() {
                                     <ChangeQuantity productId={item.product.id}/>
 
                                 </div>
-
                             </div>
 
                             <img className="max-w-32 max-h-32" src={`${item.product?.productURL}`}  alt="" />

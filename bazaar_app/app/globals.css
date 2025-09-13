@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8f8f8;
-  --background_highlight: #ffffff;
+  --background: #f1e0ca;
+  --background_highlight: white;
   --foreground: #392424;
   --banner_contrast: rgb(62, 62, 62);
 }
@@ -33,7 +33,7 @@ body {
   display: grid;
   grid-template-rows: 1fr;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 0.5rem;
+  gap: 1rem;
 }
 
 @media screen and (max-width: 1500px)  {

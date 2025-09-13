@@ -12,7 +12,7 @@ export default function RemoveProductBTN({ productId }: Props) {
     const uniCustId: string = universalCustomerId;
     let prId: string = productId;
 
-    async function addToCart() {
+    async function removeToCart() {
             
             try {
                 
@@ -23,8 +23,8 @@ export default function RemoveProductBTN({ productId }: Props) {
                     }
                 });
 
-                const data = await response.json();
-                console.log(data)
+                const data = await response.text();
+                alert(data)
     
             } catch (error) {
                 console.error('Error removeing product from cart:', error);
@@ -33,11 +33,9 @@ export default function RemoveProductBTN({ productId }: Props) {
     
     return (
         <button        
-            onClick={() => addToCart()}
+            onClick={() => removeToCart()}
             className="mt-1 font-bold text-red-800 hover:text-white hover:shadow-none hover:bg-red-600  flex border-1 border-gray-300 shadow-md px-2 rounded-md">X
 
         </button>
     )
 }
-
-// export default RemoveProductBTN;
