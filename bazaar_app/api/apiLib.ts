@@ -1,7 +1,7 @@
 
 import { CartInterface } from "@/app/types/cartInterface";
-import { CustomersInterface } from "@/app/types/customerInterface";
-import { ProductInterface } from "@/app/types/productInterface";
+import { CustomersInterface } from "@/app/types/modelInter/customerInterface";
+import { ProductInterface } from "@/app/types/modelInter/productInterface";
 
 
 export const universalCustomerId: string = "2";

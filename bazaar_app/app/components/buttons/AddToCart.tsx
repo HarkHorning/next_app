@@ -35,7 +35,7 @@ const addToCart: React.FC<prodId> = ({ data }) => {
 
     return (
         <button 
-            onClick={() => add()} className="border rounded-md px-2 py-0.5">
+            onClick={() => add()} className="rounded-md px-2 py-0.5 bg-amber-600 hover:bg-amber-700 text-white font-semibold">
                 Add to cart
         </button>
     )

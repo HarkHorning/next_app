@@ -1,7 +1,7 @@
 
-import NavBar from "../components/NavBar"
-import Footer from "../components/Footer"
-import UserInfo from "./UserInfo"
+import NavBar from "../components/navigation/NavBar"
+import Footer from "../components/header_footer/Footer"
+import UserInfo from "../components/information/UserInfo"
 
 export default async function Customer() {
    

@@ -2,12 +2,12 @@
 import React from "react";
 
 import { userCart, universalCustomerId } from "@/api/apiLib";
-import { CartInterface } from "../../types/cartInterface";
 import Link from "next/link";
-import { ProductInterface } from "@/app/types/productInterface";
+import { ProductInterface } from "@/app/types/modelInter/productInterface";
 import RemoveProductBTN from "../../components/buttons/RemoveProductBTN";
-import ChangeQuantity from "./ChangeQuantity";
+import ChangeQuantity from "../buttons/ChangeQuantity";
 import BuyCartBTN from "@/app/components/buttons/BuyCartBTN";
+import { CartInterface } from "@/app/types/modelInter/cartInterface";
 
 export default async function CartInfo() {
 

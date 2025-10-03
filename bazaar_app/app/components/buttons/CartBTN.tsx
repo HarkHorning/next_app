@@ -17,9 +17,9 @@ export default async function CartBTN() {
     return (
         <Link href="/customer/cart" className="mx-2 flex items-center gap-1.5">
             <p className="text-sm text-background font-semibold hover:underline">Cart</p>
-            <div className="text-md font-bold text-white">
+            {/* <div className="text-md font-bold text-white">
                 {total}
-            </div>
+            </div> */}
         </Link>
     )
 }

@@ -1,7 +1,6 @@
-import Footer from "@/app/components/Footer";
-import NavBar from "@/app/components/NavBar";
-import VendorInfo from "./VendorInfo";
-
+import Footer from "@/app/components/header_footer/Footer";
+import NavBar from "@/app/components/navigation/NavBar";
+import VendorInfo from "@/app/components/information/VendorInfo";
 
 export default async function VendorAccount() {
 

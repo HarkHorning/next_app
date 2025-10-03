@@ -4,10 +4,12 @@ import React, {useEffect, useState} from "react"
 
 import { useRouter, useSearchParams } from "next/navigation";
 
-import { ProductInterface } from "../types/productInterface";
-import { CartInterface } from "../types/cartInterface";
+
+// import { CartInterface } from "../types/modelInter/cartInterface";
 import { universalCustomerId, userCart, userInfo } from "@/api/apiLib";
-import AddToCart from "../components/buttons/AddToCart";
+import addToCart from "../buttons/AddToCart";
+import { ProductInterface } from "@/app/types/modelInter/productInterface";
+import AddToCart from "../buttons/AddToCart";
 
 const ProductInfo: React.FC = () => {
 
@@ -41,31 +43,6 @@ const ProductInfo: React.FC = () => {
         };
         fetchItems();
     }, []);
-
-    
-
-    // async function addToCart(this: any, prId: string | null) {
-
-    //     const uniCustId: string = universalCustomerId;
-    //     let productId: string = "1";
-    //     if (prId) {productId = prId}
-
-    //     try {
-            
-    //         const response = await fetch(`http://localhost:8080/api/cart/additem?ca_id=${uniCustId}&pr_id=${productId}`, {
-    //             method: 'POST',
-    //             headers: {
-    //                 'Content-Type': 'application/json',
-    //             }
-    //         });
-
-    //         const data = await response.json();
-    //         console.log(data);
-    //     } catch (error) {
-    //         console.error('Error adding to cart:', error);
-    //     }
-
-    // }
 
 
   
@@ -111,7 +88,7 @@ const ProductInfo: React.FC = () => {
 
                         <AddToCart data={product?.id}/>
 
-                        <button className="border rounded-md px-2 py-0.5">Buy now</button>
+                        <button className="rounded-md px-2 py-0.5 bg-green-700 hover:bg-green-800 text-white font-semibold">Buy now</button>
 
                     </div>
 

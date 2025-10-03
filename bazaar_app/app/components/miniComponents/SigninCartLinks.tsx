@@ -9,6 +9,8 @@ export default async function SigninCartLinks() {
 
             <UserBTN />
 
+            <button className="text-gray-500">Orders</button>
+
             <CartBTN />
         </div>
     )

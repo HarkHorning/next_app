@@ -1,6 +1,6 @@
-import Footer from "../components/Footer";
-import NavBar from "../components/NavBar";
-import SearchInfo from "./SearchInfo";
+import Footer from "../components/header_footer/Footer";
+import NavBar from "../components/navigation/NavBar";
+import SearchInfo from "../components/information/SearchInfo";
 
 
 export default async function Search() {

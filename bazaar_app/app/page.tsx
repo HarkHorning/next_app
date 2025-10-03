@@ -1,11 +1,11 @@
 // import React, {useEffect, useState} from "react";
 
 import FeatureBanner from "./components/FeatureBanner";
-import Footer from "./components/Footer";
+import Footer from "./components/header_footer/Footer";
 import Listings from "./components/Listings";
-import NavBar from "./components/NavBar";
-import SubNavBar from "./components/SubNavBar";
-import { ListingsInterface } from "./types/listingsInterface";
+import NavBar from "./components/navigation/NavBar";
+import SubNavBar from "./components/navigation/SubNavBar";
+import { ListingsInterface } from "./types/modelInter/listingsInterface";
 
 
 export default async function Home() {  

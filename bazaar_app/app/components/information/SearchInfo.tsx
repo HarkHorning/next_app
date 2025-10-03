@@ -3,7 +3,7 @@
 
 import { useSearchParams } from "next/navigation";
 // import { searchProducts } from "@/api/apiLib";
-import { ListingsInterface } from "@/app/types/listingsInterface"
+import { ListingsInterface } from "@/app/types/modelInter/listingsInterface"
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
