@@ -1,6 +1,6 @@
 import { universalCustomerId } from "@/api/apiLib";
-import CustomerNav from "../CustomerNav";
-import { VendorInterface } from "@/app/types/vendorInterface";
+import CustomerNav from "../navigation/CustomerNav";
+import { VendorInterface } from "@/app/types/modelInter/vendorInterface";
 
 
 export default async function VendorInfo() {

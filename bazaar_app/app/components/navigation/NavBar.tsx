@@ -1,7 +1,7 @@
 import React from "react";
-import Header from "./Header";
-import SearchBar from "./miniComponents/SearchBar";
-import SigninCartLinks from "./miniComponents/SigninCartLinks";
+import Header from "../header_footer/Header";
+import SearchBar from "../miniComponents/SearchBar";
+import SigninCartLinks from "../miniComponents/SigninCartLinks";
 
 export default async function NavBar() {
 

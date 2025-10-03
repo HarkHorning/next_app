@@ -1,7 +1,8 @@
 import React from "react";
-import { CustomersInterface } from "../types/customerInterface";
-import CustomerNav from "./CustomerNav";
+
+import CustomerNav from "../navigation/CustomerNav";
 import { universalCustomerId, userInfo } from "@/api/apiLib";
+import { CustomersInterface } from "@/app/types/modelInter/customerInterface";
 
 
 export default async function UserInfo() {

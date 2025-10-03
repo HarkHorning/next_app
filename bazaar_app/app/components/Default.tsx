@@ -3,10 +3,10 @@
 import React, {useEffect, useState} from "react";
 import NavBar from "./NavBar";
 import Listings from "./Listings";
-import { ListingsInterface } from "../types/listingsInterface";
+import { ListingsInterface } from "../types/modelInter/listingsInterface";
 import FeatureBanner from "./FeatureBanner";
 import SubNavBar from "./SubNavBar";
-import Footer from "./Footer";
+import Footer from "./header_footer/Footer";
 
 
 // const getListings = async () => {

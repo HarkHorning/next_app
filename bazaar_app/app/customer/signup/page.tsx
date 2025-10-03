@@ -1,7 +1,7 @@
 
-import NavBar from "@/app/components/NavBar";
-import SignupForm from "./SignupForm";
-import Footer from "@/app/components/Footer";
+import NavBar from "@/app/components/navigation/NavBar";
+import SignupForm from "../../components/forms/SignupForm";
+import Footer from "@/app/components/header_footer/Footer";
 
 
 export default async function Signup() {

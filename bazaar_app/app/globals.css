@@ -1,10 +1,17 @@
 @import "tailwindcss";
 
-:root {
+/* :root {
   --background: #f1e0ca;
   --background_highlight: white;
   --foreground: #392424;
   --banner_contrast: rgb(62, 62, 62);
+} */
+
+:root {
+  --background: #ebf4fc;
+  --background_highlight: white;
+  --foreground: #494949;
+  --banner_contrast: rgb(240, 240, 240);
 }
 
 @theme inline {

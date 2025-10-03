@@ -1,7 +1,7 @@
 
-import Footer from "@/app/components/Footer";
-import NavBar from "@/app/components/NavBar";
-import LoginForm from "./LoginForm";
+import Footer from "@/app/components/header_footer/Footer";
+import NavBar from "@/app/components/navigation/NavBar";
+import LoginForm from "../../components/forms/LoginForm";
 
 export default async function Login() {
 

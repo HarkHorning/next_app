@@ -1,7 +1,7 @@
 
-import NavBar from "../components/NavBar";
-import Footer from "../components/Footer";
-import ProductInfo from "./ProductInfo";
+import NavBar from "../components/navigation/NavBar";
+import Footer from "../components/header_footer/Footer";
+import ProductInfo from "../components/information/ProductInfo";
 
 export default async function Product() {
     
