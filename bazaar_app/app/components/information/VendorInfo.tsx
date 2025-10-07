@@ -1,42 +1,74 @@
+"use client"
+
 import { universalCustomerId } from "@/api/apiLib";
 import CustomerNav from "../navigation/CustomerNav";
 import { VendorInterface } from "@/app/types/modelInter/vendorInterface";
+import { useState, useEffect } from "react";
+import { useRouter } from 'next/navigation';
 
 
-export default async function VendorInfo() {
+const VendorInfo: React.FC = () => {
 
     const uniCustId: string = universalCustomerId;
-    const res = await fetch(`http://localhost:8080/api/vendor/getvendor?id=${uniCustId}`);
-    const vendor: VendorInterface = await res.json();
+    
+    const router = useRouter();
 
-    console.log("Vendor", vendor);
+    const [vendor, setVendor] = useState<VendorInterface>();
+    const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
 
-    if (vendor.shopName == null) {
-        return (
+    useEffect(() => {
+        const fetchItems = async () => {
+            try {
+                const res = await fetch(`http://localhost:8080/api/vendor/getvendor?id=${uniCustId}`);
+                const data: VendorInterface = await res.json();
+                setVendor(data)
+            } catch (err: any) {
+                setError(err.message);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchItems();
+    }, []);
+
+    const navigateToCreateVendor = () => {
+        router.push('/customer/vendor/create');
+    };
+  
+    if (loading) return <p>Loading items...</p>;
+    
+    if (vendor == null) {
+
+        navigateToCreateVendor()
+
+    return (
             <div className="w-full flex-col justify-items-center mt-8">
-                <CustomerNav />
+                {/* <CustomerNav /> */}
                 <div className="w-max m-8 p-8 border rounded-md border-gray-100 bg-[var(--background_highlight)] shadow-sm">
-                    <div className="w-max py-8 px-6 bg-[var(--background_highlight)] shadow-md">
-                        <h1 className="py-2 text-2xl">No account</h1>
-                    </div>
-                </div>
-            </div>
-        )
-    } else {
-        return (
-            <div className="w-full flex-col justify-items-center mt-8">
-            
-                <CustomerNav />
-
-                <div className="w-max m-8 p-8 border rounded-md border-gray-100 bg-[var(--background_highlight)] shadow-sm">
-
-                    <div className="w-max py-8 px-6 bg-[var(--background_highlight)] shadow-md">
-
-                        <h1 className="py-2 text-2xl">Account Info: {vendor.shopName}</h1>
-
-                    </div>
+                    <h1 className="py-2 text-2xl">No account</h1>
                 </div>
             </div>
         )
     }
+
+    if (error) return <p>Error: {error}</p>;
+    
+    return (
+        <div className="w-full flex-col justify-items-center mt-8">
+            
+            {/* <CustomerNav /> */}
+
+            <div className="w-max m-8 p-8 border rounded-md border-gray-100 bg-[var(--background_highlight)] shadow-sm">
+
+                <div className="w-max py-8 px-6 bg-[var(--background_highlight)] shadow-md">
+
+                    <h1 className="py-2 text-2xl">Account Info: {vendor.shopName}</h1>
+
+                </div>
+            </div>
+        </div>
+    )
 }
+
+export default VendorInfo;

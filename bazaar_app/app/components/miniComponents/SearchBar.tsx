@@ -37,7 +37,7 @@ const SearchBar: React.FC = () => {
                 type="submit"
                 className="px-2 py-0.5 bg-gray-600 text-white font-bold rounded-r-sm border border-gray-300 border-l-0">
                     <svg height="35" width="35" xmlns="http://www.w3.org/2000/svg" className="">
-                        <image height="35" width="35" href="search_box.svg" />
+                        <image height="35" width="35" href="/search_box.svg" />
                     </svg>
                 </button>
 
