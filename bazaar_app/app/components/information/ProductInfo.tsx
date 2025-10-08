@@ -10,6 +10,7 @@ import { universalCustomerId, userCart, userInfo } from "@/api/apiLib";
 import addToCart from "../buttons/AddToCart";
 import { ProductInterface } from "@/app/types/modelInter/productInterface";
 import AddToCart from "../buttons/AddToCart";
+import BasicImg from "../display/BasicImg";
 
 const ProductInfo: React.FC = () => {
 
@@ -58,10 +59,7 @@ const ProductInfo: React.FC = () => {
                 
                 <div className="flex flex-col gap-2">
 
-                    <img 
-                    src={`${product?.productURL}`} 
-                    alt="  Avatar"
-                    className="w-72 h-72 bg-amber-200" />
+                    <BasicImg str={`${product?.productURL}`} />
 
                     <div className="grid grid-cols-5 gap-1 w-full h-12">
 
