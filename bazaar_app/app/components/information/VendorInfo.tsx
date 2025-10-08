@@ -5,11 +5,14 @@ import CustomerNav from "../navigation/CustomerNav";
 import { VendorInterface } from "@/app/types/modelInter/vendorInterface";
 import { useState, useEffect } from "react";
 import { useRouter } from 'next/navigation';
+import Tile from "../display/Tile";
+import PortfolioInfo from "./PortfoliosInfo";
 
 
 const VendorInfo: React.FC = () => {
 
     const uniCustId: string = universalCustomerId;
+    let published: string = "false";
     
     const router = useRouter();
 
@@ -23,6 +26,8 @@ const VendorInfo: React.FC = () => {
                 const res = await fetch(`http://localhost:8080/api/vendor/getvendor?id=${uniCustId}`);
                 const data: VendorInterface = await res.json();
                 setVendor(data)
+
+                published = vendor?.published ? "true" : "false";
             } catch (err: any) {
                 setError(err.message);
             } finally {
@@ -31,6 +36,7 @@ const VendorInfo: React.FC = () => {
         };
         fetchItems();
     }, []);
+
 
     const navigateToCreateVendor = () => {
         router.push('/customer/vendor/create');
@@ -61,12 +67,13 @@ const VendorInfo: React.FC = () => {
 
             <div className="w-max m-8 p-8 border rounded-md border-gray-100 bg-[var(--background_highlight)] shadow-sm">
 
-                <div className="w-max py-8 px-6 bg-[var(--background_highlight)] shadow-md">
+                <h1 className="py-2 text-2xl">Account Info: {vendor.shopName}</h1>
 
-                    <h1 className="py-2 text-2xl">Account Info: {vendor.shopName}</h1>
+                <p>Published: {published}</p>
 
-                </div>
             </div>
+
+            <PortfolioInfo vendor={vendor} />
         </div>
     )
 }

@@ -1,8 +1,11 @@
 
-import { CartInterface } from "@/app/types/cartInterface";
+// import { CartInterface } from "@/app/types/cartInterface";
+import { CartInterface } from "@/app/types/modelInter/cartInterface";
 import { CustomersInterface } from "@/app/types/modelInter/customerInterface";
 import { ProductInterface } from "@/app/types/modelInter/productInterface";
 
+
+export const baseURL: string = "http://localhost:8080/api";
 
 export const universalCustomerId: string = "2";
 
@@ -12,7 +15,7 @@ export async function userInfo(id: string) {
 
     try {
 
-        const res = await fetch(`http://localhost:8080/api/customer/self?id=${id}`);
+        const res = await fetch(`${baseURL}/customer/self?id=${id}`);
             // if (!res.ok) {
             //     throw new Error(`HTTP error! status: ${res.status}`)
             // }

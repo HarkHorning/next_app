@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { ListingsInterface } from "@/app/types/modelInter/listingsInterface"
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import BasicImg from "../display/BasicImg";
 
 
 
@@ -59,11 +60,8 @@ const SearchInfo: React.FC = () => {
                         
                         <div 
                             className="flex gap-2">
-                            
-                            <img 
-                                src={`${listing?.productURL}`}
-                                alt="image"
-                                className="max-h-54 max-w-54 object-cover w-full bg-gray-100 rounded-md" />
+
+                            <BasicImg str={`${listing?.productURL}`} />
                             
                             <div className="w-full">
                                 <div className="flex w-full justify-between mb-3 text-lg">

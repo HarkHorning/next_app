@@ -22,6 +22,7 @@ const ProductCard: React.FC<ProductInterface> = ({
                     src={`${productURL}`}
                     alt="image"
                     className=" object-cover w-full bg-white rounded-t-md" />
+
                 
                 <div className="flex justify-between pb-2">
                     <h2 className="text-md font-semibold pl-4 ">{productName}</h2>
