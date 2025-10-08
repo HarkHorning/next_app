@@ -1,3 +1,4 @@
+import { PortfolioInterface } from "./PortfolioInterface"
 
 export interface ProductInterface {
     id?: number,
@@ -6,4 +7,5 @@ export interface ProductInterface {
     description?: string,
     productRating?: number,
     productURL?: string
+    portfolio: PortfolioInterface
 }

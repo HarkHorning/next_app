@@ -3,7 +3,7 @@
 import { PortfolioInterface } from "@/app/types/modelInter/PortfolioInterface";
 import { FormEvent, useEffect, useState } from "react";
 import DefaultBTN from "../buttons/DefaultBTN";
-import { universalCustomerId } from "@/api/apiLib";
+import { getPortfolioById, universalCustomerId } from "@/api/apiLib";
 import { VendorInterface } from "@/app/types/modelInter/vendorInterface";
 import Link from "next/link";
 
@@ -28,11 +28,12 @@ const PortfolioInfo: React.FC<passVendor> = ({vendor}) => {
     
             try {
     
-                const response = await fetch(`http://localhost:8080/api/portfolio/getPortfolios?id=${vendorOb.id}`);
+                const response = await fetch(`http://localhost:8080/api/portfolio/getportfolios?id=${vendorOb.id}`);
     
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
+
                 const data: PortfolioInterface[] = await response.json();
                 setPortfolios(data);
 

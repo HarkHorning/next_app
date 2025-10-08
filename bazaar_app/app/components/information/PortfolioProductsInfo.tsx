@@ -3,10 +3,11 @@
 import { baseURL } from "@/api/apiLib";
 import { ProductInterface } from "@/app/types/modelInter/productInterface";
 import { useSearchParams } from "next/navigation";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, MouseEventHandler, useEffect, useState } from "react";
 import ProductCard from "../display/ProductCard";
 import DefaultBTN from "../buttons/DefaultBTN";
 import Link from "next/link";
+import VendorProductCard from "../display/VendorProductCart";
 
 const PortfolioProductsInfo: React.FC = () => {
 
@@ -45,8 +46,26 @@ const PortfolioProductsInfo: React.FC = () => {
         fetchItems();
     }, []);
 
-    const createProduct = async (event: FormEvent<HTMLFormElement>) => {
-             
+    const createProduct = async (event: FormEvent<HTMLFormElement>) => {      
+    }
+
+    const deleteProduct = async (id: number | undefined) => {
+
+        console.log("Test")
+
+        try {
+            const response = await fetch(`${base}/product/deleteproductbyid?id=${id}`)
+            // , {method: 'DELETE',});
+
+            if (!response.ok) {
+                throw new Error('Failed to delete user');
+            }
+
+            console.log('User deleted successfully');
+
+        } catch (error) {
+            console.error('Error deleting user:', error);
+        }
     }
 
     return (
@@ -56,12 +75,18 @@ const PortfolioProductsInfo: React.FC = () => {
             <ul>
                 {
                     products?.map((product) => (
-                        <ProductCard key={product.id} id={product?.id} productURL={product?.productURL} productName={product?.productName} productPrice={product?.productPrice} />
+                        <div key={product.id}>
+                            <VendorProductCard key={product.id} id={product?.id} productURL={product?.productURL} productName={product?.productName} productPrice={product?.productPrice} />
+                            <DefaultBTN clickedFun={() => deleteProduct(product.id)} btnText="Delete Product" />
+                        </div>
                     ))
                 }
             </ul>
 
-            <Link href="/customer/vendor/productcreate" >Create Product</Link>
+            <Link href={{pathname: '/customer/vendor/productcreate', query: {
+                    id: id,
+                    itemName: itemName
+                }}} >Create Product</Link>
         </div>
     )
 }
