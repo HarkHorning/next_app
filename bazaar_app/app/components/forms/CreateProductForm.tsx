@@ -2,13 +2,19 @@
 "use client"
 
 import React, { FormEvent, useEffect, useState } from "react"
-import { universalCustomerId, userInfo } from "@/api/apiLib";
+import { getPortfolioById, universalCustomerId, userInfo } from "@/api/apiLib";
 import { CustomersInterface } from "@/app/types/modelInter/customerInterface";
 import { ProductInterface } from "@/app/types/modelInter/productInterface";
+import { useSearchParams } from "next/navigation";
+import { PortfolioInterface } from "@/app/types/modelInter/PortfolioInterface";
 
 const CreateProductForm: React.FC = () => {
 
     const customerId: string = universalCustomerId;
+
+    const searchParams = useSearchParams();
+    const id = searchParams.get('id');
+    const itemName = searchParams.get('itemName');
 
     const [product, setProduct] = useState<ProductInterface>({})
 
@@ -17,16 +23,26 @@ const CreateProductForm: React.FC = () => {
         setProduct({ ...product, [e.target.name]: e.target.value });
     };
 
+    const handleChangeTextArea = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+        setProduct({ ...product, [e.target.name]: e.target.value });
+    };
+
     useEffect(() => {
+
         const fetchItems = async () => {
+
             try {
 
-                // const cust: CustomersInterface = await userInfo(customerId)
+                const portf: PortfolioInterface | undefined = await getPortfolioById(Number(id))
 
-                // setVendor((vnd) => ({
-                //     ...vnd,
-                //     customer: cust,
-                // }))
+                console.log(portf?.portfolioName)
+
+                if (portf !== undefined) {
+                    setProduct((prod) => ({
+                        ...prod,
+                        portfolio: portf
+                    }))
+                }
 
                 } catch (err: any) {
                 console.log(err.message);
@@ -37,27 +53,30 @@ const CreateProductForm: React.FC = () => {
 
     const createAccount = async (event: FormEvent<HTMLFormElement>) => {
         
-        // if (vendor.customer != null) {
+        if (product.productName != null) {
 
-        //     event.preventDefault();
-        //     try {
-        //         const response = await fetch(`http://localhost:8080/api/vendor/createvendor`, {
-        //             method: 'POST',
-        //             headers: {
-        //             'Content-Type': 'application/json',
-        //             },
-        //             body: JSON.stringify(vendor),
-        //         });
+            event.preventDefault();
 
-        //         const data = await response.json();
-        //         console.log('API Response:', data);
-        //         alert('Success, ' + data.username);
-        //     } catch (error) {
-        //         console.error('Error submitting form:', error);
-        //     }
-        // } else {
-        //     alert("An error occured while creating your account.")
-        // }
+            try {
+
+                console.log(product)
+                const response = await fetch(`http://localhost:8080/api/portfolio/addproducttoportfolio`, {
+                    method: 'POST',
+                    headers: {
+                    'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(product),
+                });
+
+                const data = await response.json();
+                console.log('API Response:', data);
+                alert('Success, ' + data.username);
+            } catch (error) {
+                console.error('Error submitting form:', error);
+            }
+        } else {
+            alert("An error occured while creating your account.")
+        }
     }
 
     return (
@@ -65,13 +84,15 @@ const CreateProductForm: React.FC = () => {
         <div className="w-max m-8 p-8 border rounded-md border-gray-100 bg-[var(--background_highlight)] shadow-sm">
             
             <h1 className="my-4 font-bold">Create Product</h1>
+
+            <div>{product.portfolio?.portfolioName}</div>
             
             <form onSubmit={createAccount} className="grid gap-4" >
                 
                 <input 
                     id="productName"
                     name="productName"
-                    value={product.productName}
+                    value={product.productName || ''}
                     onChange={handleChange}
                     type="text" 
                     placeholder="Product name"/>
@@ -79,16 +100,16 @@ const CreateProductForm: React.FC = () => {
                 <textarea 
                     id="description"
                     name="description"
-                    value={product.description}
-                    // rows="5" 
-                    // cols="40"
-                    // onChange={handleChange} 
+                    value={product.description || 'A bag full of string and carrots which you can use to fascinate the small folk of your village.'}
+                    rows={4} 
+                    cols={40}
+                    onChange={handleChangeTextArea} 
                     placeholder="Description"/>
                 
                 <input 
                     id="productPrice"
                     name="productPrice"
-                    value={product.productPrice}
+                    value={product.productPrice || 0}
                     onChange={handleChange}
                     type="text" 
                     placeholder="Product price"/>
@@ -97,7 +118,7 @@ const CreateProductForm: React.FC = () => {
                 <input  
                     id="productURL"
                     name="productURL"
-                    value={product.productURL}
+                    value={product.productURL || 'https://picsum.photos/id/1/200'}
                     onChange={handleChange}
                     type="text" 
                     placeholder="url"/>

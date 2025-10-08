@@ -5,7 +5,7 @@ export default async function CartBTN() {
 
 
     return (
-        <Link href="/customer/vendor" className="mx-2 relative hover:shadow-none hover:bg-amber-50 border-1 border-gray-300 shadow-md px-2 rounded-md hover:border-gray-300">
+        <Link href="/customer/vendor" className="py-0.5 px-2 pr-2 font-bold rounded-sm inset-shadow-sm inset-shadow-blue-300 bg-blue-400 shadow-lg text-white hover:inset-shadow-blue-400 hover:shadow-none">
             Vendor Account
         </Link>
     )

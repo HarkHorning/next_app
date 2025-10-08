@@ -2,7 +2,9 @@
 // import { CartInterface } from "@/app/types/cartInterface";
 import { CartInterface } from "@/app/types/modelInter/cartInterface";
 import { CustomersInterface } from "@/app/types/modelInter/customerInterface";
+import { PortfolioInterface } from "@/app/types/modelInter/PortfolioInterface";
 import { ProductInterface } from "@/app/types/modelInter/productInterface";
+import { VendorInterface } from "@/app/types/modelInter/vendorInterface";
 
 
 export const baseURL: string = "http://localhost:8080/api";
@@ -34,7 +36,7 @@ export async function userCart(id: string) {
 
     try {
 
-        const res = await fetch(`http://localhost:8080/api/cart/cartbyuserid?id=${id}`);
+        const res = await fetch(`${baseURL}/cart/cartbyuserid?id=${id}`);
 
         cart = await res.json();
 
@@ -43,4 +45,59 @@ export async function userCart(id: string) {
     }
 
     return cart;
+}
+
+export async function vendorOb() {
+
+    let vendor: VendorInterface;
+
+    try {
+
+        const res = await fetch(`${baseURL}/vendor/getvendor?id=${universalCustomerId}`);
+
+        vendor = await res.json();
+
+        return vendor;
+
+    } catch (error) {
+        console.log("ERROR for function vendorOb: ", error);
+    }
+
+    // return null;
+}
+
+export async function getPortfolioById(id : number) {
+
+    let portfolio: PortfolioInterface;
+
+    try {
+
+        const res = await fetch(`${baseURL}/portfolio/getportfolio?id=${id}`);
+
+        portfolio = await res.json()
+
+        return portfolio;
+
+    } catch (error) {
+        console.log("ERROR for function getPortfolioById: ", error);
+    }
+    
+}
+
+export async function getProduct(id: string | null) {
+    
+    let product: ProductInterface;
+
+    try {
+
+        const res = await fetch(`${baseURL}/product/getbyid?id=${id}`);
+
+        product = await res.json();
+
+        return product;
+
+    } catch (error) {
+        console.log("ERROR for function getProduct: ", error);
+    }
+
 }
