@@ -8,10 +8,16 @@
 } */
 
 :root {
-  --background: #ebf4fc;
+  --background: #e1e9f2;
   --background_highlight: white;
-  --foreground: #494949;
+  --foreground: #1e1e32;
+  --sec_foregorund: #1e1e325f;
   --banner_contrast: rgb(240, 240, 240);
+  --tan_main: transparent;
+  --red_main: rgb(180, 0, 0);
+  /* --tan_main: #d59f60; */
+  --tan_second: white;
+  /* --tan_second: #bd8558; */
 }
 
 @theme inline {
@@ -39,25 +45,18 @@ body {
 .grid_custom {
   display: grid;
   grid-template-rows: 1fr;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1rem;
 }
 
 @media screen and (max-width: 1500px)  {
   .grid_custom {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 @media screen and (max-width: 1200px) {
   .grid_custom {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media screen and (max-width: 1000px) {
-  .grid_custom {
-    gap: 4px;
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -65,11 +64,5 @@ body {
 @media screen and (max-width: 800px) {
   .grid_custom {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media screen and (max-width: 600px) {
-  .grid_custom {
-    grid-template-columns: repeat(1, minmax(0, 1fr));
   }
 }

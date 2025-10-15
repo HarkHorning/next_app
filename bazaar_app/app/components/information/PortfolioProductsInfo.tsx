@@ -18,6 +18,7 @@ const PortfolioProductsInfo: React.FC = () => {
     const itemName = searchParams.get('itemName');
 
     const [products, setProducts] = useState<ProductInterface[]>();
+    const [refreshEffect, setRefreshEffect] = useState<boolean>(false)
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     
@@ -44,7 +45,7 @@ const PortfolioProductsInfo: React.FC = () => {
             }
             };
         fetchItems();
-    }, []);
+    }, [refreshEffect]);
 
     const createProduct = async (event: FormEvent<HTMLFormElement>) => {      
     }
@@ -62,6 +63,8 @@ const PortfolioProductsInfo: React.FC = () => {
             }
 
             console.log('User deleted successfully');
+
+            refreshEffect ? setRefreshEffect(false) : setRefreshEffect(true)
 
         } catch (error) {
             console.error('Error deleting user:', error);

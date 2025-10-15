@@ -5,12 +5,15 @@ import React, { FormEvent, useEffect, useState } from "react"
 import { VendorInterface } from "@/app/types/modelInter/vendorInterface";
 import { universalCustomerId, userInfo } from "@/api/apiLib";
 import { CustomersInterface } from "@/app/types/modelInter/customerInterface";
+import { useRouter } from "next/navigation";
 
 const EditCustomerForm: React.FC = () => {
 
     const customerId: string = universalCustomerId;
 
-     const [password, setPassword] = useState("")
+    const router = useRouter();
+
+    const [password, setPassword] = useState("")
 
     const [customer, setCustomer] = useState<CustomersInterface>({})
 
@@ -34,7 +37,7 @@ const EditCustomerForm: React.FC = () => {
         fetchItems();
     }, []);
 
-    const createAccount = async (event: FormEvent<HTMLFormElement>) => {
+    const editAccount = async (event: FormEvent<HTMLFormElement>) => {
         
         if (customer != null) {
 
@@ -51,6 +54,9 @@ const EditCustomerForm: React.FC = () => {
                 const data = await response.json();
                 console.log('API Response:', data);
                 alert('Success, ' + data.username);
+
+                router.push(`/customer`)
+
             } catch (error) {
                 console.error('Error submitting form:', error);
             }
@@ -65,7 +71,7 @@ const EditCustomerForm: React.FC = () => {
             
             <h1 className="my-4 font-bold">Become a Vendor</h1>
             
-            <form onSubmit={createAccount} className="grid gap-4" >
+            <form onSubmit={editAccount} className="grid gap-4" >
                 
                  <input 
                     id="username"

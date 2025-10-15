@@ -13,7 +13,7 @@ const ProductCard: React.FC<ProductInterface> = ({
         <Link 
             key={id} 
             href={`/product?id=${id}`}
-            className="hover:shadow-md shadow-sm rounded-md bg-white "
+            className="hover:shadow-md  rounded-md bg-white "
         >
             <div 
             className="flex flex-col gap-2"
@@ -26,7 +26,7 @@ const ProductCard: React.FC<ProductInterface> = ({
                 
                 <div className="flex justify-between pb-2">
                     <h2 className="text-md font-semibold pl-4 ">{productName}</h2>
-                    <p className="text-md font-semibold pr-3 text-green-700">${productPrice}</p>
+                    <p className="text-md font-semibold pr-3 text-green-800">${productPrice}</p>
                 </div>
             </div>
         </Link>

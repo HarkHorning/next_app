@@ -1,12 +1,14 @@
 'use client'
 
 import { universalCustomerId } from "@/api/apiLib";
+import { cartCustomContext } from "@/app/api/Context";
 import React from "react";
 
 
 export default function BuyCartBTN() {
 
     const uniCustId: string = universalCustomerId;
+    const {setCartUpdate} = cartCustomContext();
 
     async function buyCart() {
             
@@ -21,6 +23,8 @@ export default function BuyCartBTN() {
 
                 const data = await response.text();
                 alert(data)
+
+                setCartUpdate(prevState => !prevState)
     
             } catch (error) {
                 console.error('Error removeing product from cart:', error);

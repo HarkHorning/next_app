@@ -11,7 +11,7 @@ export default async function SigninCartLinks() {
             <UserBTN />
 
             <Link href="/orders" className="flex items-center px-2 w-max py-1">
-                <p className="text-sm text-background font-semibold  hover:underline">Orders</p>
+                <p className="text-sm text-foreground font-semibold  hover:underline">Orders</p>
             </Link>
 
             <CartBTN />

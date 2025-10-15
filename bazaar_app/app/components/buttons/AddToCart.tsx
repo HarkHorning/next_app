@@ -1,6 +1,7 @@
 "use client"
 
 import { universalCustomerId } from "@/api/apiLib";
+import { cartCustomContext } from "@/app/api/Context";
 
 interface prodId {
     data: string
@@ -9,6 +10,8 @@ interface prodId {
 const addToCart: React.FC<prodId> = ({ data }) => {
 
     const prodId: string = data;
+
+    const { setCartUpdate } = cartCustomContext();
 
     async function add() {
 
@@ -27,6 +30,9 @@ const addToCart: React.FC<prodId> = ({ data }) => {
 
             const data = await response.text();
             alert(data);
+
+            setCartUpdate(prevState => !prevState)
+
         } catch (error) {
             console.error('Error adding to cart:', error);
         }

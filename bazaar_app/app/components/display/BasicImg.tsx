@@ -1,14 +1,22 @@
 
-import { StrPassInterface } from "@/app/types/functionalInter/StrPassInterface";
+import Image from "next/image";
 
-const BasicImg: React.FC<StrPassInterface> = ({str}) => {
+interface ImageInterface {
+    url: string
+    alt: string
+    style: string
+    wid: number
+    hei: number
+}
+
+const BasicImg: React.FC<ImageInterface> = ({url, alt, style, wid, hei}) => {
 
     return (
         <>
-            <img 
-                src={`${str}`} 
-                alt="  Avatar"
-                className="w-72 h-72 bg-amber-200 rounded-sm" />
+            <Image 
+                src={`${url}`} width={wid} height={hei} 
+                alt={`${alt}`}
+                className={` bg-amber-200 rounded-sm ${style} `} />
         </>
     )
 }

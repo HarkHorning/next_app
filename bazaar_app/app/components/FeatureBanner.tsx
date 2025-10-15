@@ -1,17 +1,29 @@
 import React from "react";
+import { StrPassInterface } from "../types/functionalInter/StrPassInterface";
+import BasicImg from "./display/BasicImg";
 
-interface FeatureItem {
-    props: any; // stand in
-}
-
-const FeatureBanner: React.FC<FeatureItem> = ({props}) => {
+const FeatureBanner: React.FC<StrPassInterface> = ({str}) => {
 
     return (
-        <div className="flex flex-col justify-start items-start w-full h-64 px-6 py-8 border rounded-2xl mt-2">
+        <div className="flex bg-foreground justify-around items-start w-full h-64 px-6 py-6 rounded-2xl mt-2">
 
-            <h1 className="text-6xl font-semibold z-10">Feature Banner</h1>
+            <div className="h-min flex self-end ">
 
-            <p className=" font-bold px-1">Shopping</p>
+                <BasicImg url="/Lenses.png" style="" wid={200} hei={180} alt="" />
+            </div>
+
+            <div className="text-background">
+                <h1 className="text-5xl font-semibold z-10">{str}</h1>
+
+                <p className=" font-bold px-1"></p>
+            </div>
+
+            <div className="relative">
+
+                <BasicImg url="/secondcam.png" style="absolute right-22 top-18" wid={200} hei={180} alt=""  />
+
+                <BasicImg url="/cameras.png" style="" wid={200} hei={180} alt=""  />
+            </div>
 
         </div>
     )

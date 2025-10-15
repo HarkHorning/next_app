@@ -1,28 +1,53 @@
-// "use client"
+"use client"
 
-// import React from "react";
+import React, {useState, useEffect} from "react";
 
 // import { useRouter } from "next/navigation";
 
 import { ListingsInterface } from "../types/modelInter/listingsInterface";
 import Link from "next/link";
 import ProductCard from "./display/ProductCard";
+import ItemsFilter from "./miniComponents/ItemsFilter";
 
 
-export default async function Listings() {
+const Listings: React.FC = () => {
 
-    const response = await fetch('http://localhost:8080/api/products');
-      
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-    const data: ListingsInterface[] = await response.json();
+    // const { innerWidth : scrWidth } = window;
+    const cols = 5;
 
-    const listings = data._embedded.products;
+    const [displayQuantity, setDisplayQuantity] = useState<number>(5 * 2 - 1);
+    const [listings, setListings] = useState<ListingsInterface[]>({})
+    const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
+
+    useEffect(() => {
+        const fetchItems = async () => {
+            try {
+                const response = await fetch(`http://localhost:8080/api/product/getproductsbyquantity?quantity=${displayQuantity}`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const data: ListingsInterface[] = await response.json();
+
+                console.log(data)
+                setListings(data);
+
+            } catch (err: any) {
+                console.log(err.message);
+            } finally {
+                setLoading(false);
+            }
+
+        }
+        fetchItems();
+    }, [displayQuantity]);
+
+    if (loading) return <p>Loading items...</p>;
 
     return (
         <div className="w-full flex justify-center">
-            <div className="w-full flex-col pt-8">
+            <div className="w-full flex-col mt-8">
 
                 <div className="w-full flex justify-end gap-1 mb-1">
 
@@ -33,11 +58,22 @@ export default async function Listings() {
                 </div>
 
                 <ul className="grid_custom p-4 bg-[var(--background)]">
-                    {listings.map((prop: any) => (
+                    <ItemsFilter />
+                    {listings.map((prop: ListingsInterface) => (
                         <ProductCard key={prop.id}  id={prop.id} productURL={prop?.productURL} productName={prop.productName} productPrice={prop.productPrice} />
                     ))}
                 </ul>
+
+                <button 
+                    className="bg-white ml-4 h-min w-full rounded-b-md flex justify-center py-1 px-4 mt-4 shadow-sm hover:text-gray-400"
+                    onClick={() => {
+                        setDisplayQuantity(displayQuantity + cols)
+                    }}
+                    >{loading ? "Loading..." : "More"}</button>
             </div>
         </div>
     )
 }
+
+
+export default Listings;
