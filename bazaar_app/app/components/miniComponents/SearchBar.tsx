@@ -2,6 +2,8 @@
 
 import React, { FormEvent, useState } from "react"
 import { useRouter } from 'next/navigation'
+import { revalidateMyPath } from "../serverside/RevalidatePath"
+
 
 const SearchBar: React.FC = () => {
     
@@ -13,10 +15,19 @@ const SearchBar: React.FC = () => {
         setFilter( e.target.value )
     }
 
+    // const handleRevalidate = async (path: string) => {
+    //         await revalidateMyPath(path);
+    // };
+
     const startSearch = async (event: FormEvent<HTMLFormElement>) => {
                 
         event.preventDefault();
+
         router.push(`/search?filter=${filter}`)
+        // {
+        // router.push({pathname: "/search",
+        //     query: { filter: filter },
+        //     });
     }
 
     return (
@@ -25,7 +36,7 @@ const SearchBar: React.FC = () => {
             className="w-1/2 flex ">
 
             <input 
-                className="w-full bg-gray-600 border border-gray-300 border-r-0 rounded-l-sm px-2 py-1 placeholder-gray-300 text-white"
+                className="w-full bg-[var(--background)] rounded-l-sm pl-3 py-1 placeholder-foreground text-foreground"
                 type="text" 
                 name="filter" 
                 id="filter" 
@@ -35,9 +46,9 @@ const SearchBar: React.FC = () => {
 
             <button 
                 type="submit"
-                className="px-2 py-0.5 bg-gray-600 text-white font-bold rounded-r-sm border border-gray-300 border-l-0">
-                    <svg height="35" width="35" xmlns="http://www.w3.org/2000/svg" className="">
-                        <image height="35" width="35" href="/search_box.svg" />
+                className="px-2 py-0.5 bg-foreground text-foreground font-bold rounded-r-sm ">
+                    <svg height="38" width="38" xmlns="http://www.w3.org/2000/svg" className="">
+                        <image height="38" width="38" href="/search_box.svg" />
                     </svg>
                 </button>
 

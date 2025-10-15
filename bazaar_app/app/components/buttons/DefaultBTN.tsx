@@ -11,7 +11,7 @@ const DefaultBTN: React.FC<DefaultBTNInter> = ({
         <button
             onClick={clickedFun}
             disabled={disabled}
-            className="border rounded-sm px-2 font-semibold hover:text-gray-500 hover:border-gray-200"
+            className={`border rounded-sm px-2 font-semibold hover:text-gray-500 hover:border-gray-200 ${style}`}
                 >
             {btnText}
         </button>

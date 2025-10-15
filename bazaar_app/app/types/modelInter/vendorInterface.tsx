@@ -4,6 +4,7 @@ export interface VendorInterface {
     id: number
     customer: CustomersInterface
     shopName?: string
+    description?: string
     email?: string
     phone?: string
     avatarURL?: string

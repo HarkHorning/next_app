@@ -7,6 +7,7 @@ import { ListingsInterface } from "@/app/types/modelInter/listingsInterface"
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import BasicImg from "../display/BasicImg";
+import ItemsFilter from "../miniComponents/ItemsFilter";
 
 
 
@@ -43,12 +44,14 @@ const SearchInfo: React.FC = () => {
             }
             };
         fetchItems();
-    }, []);
+    }, [filter]);
 
     return (
-        <div>
+        <div className="flex gap-4">
 
-            <ul className="flex flex-col gap-2">
+            <ItemsFilter />
+
+            <ul className="flex flex-col gap-2 mt-8">
 
                 {listings.map((listing: any) => (
                     

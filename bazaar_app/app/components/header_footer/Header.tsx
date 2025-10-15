@@ -17,8 +17,8 @@ export default function Header() {
 
             <Link 
             href={'/'} 
-            className="text-3xl font-semibold m-0 p-0 text-background" style={{lineHeight: '1.87rem'}}
-            >BAZAAR</Link>
+            className="text-3xl font-medium m-0 p-0 bg-gradient-to-r from-blue-600 via-green-500 to-red-400 inline-block text-transparent bg-clip-text" style={{lineHeight: '1.87rem'}}
+            >BAZAAR.</Link>
         </div>
     );
 }

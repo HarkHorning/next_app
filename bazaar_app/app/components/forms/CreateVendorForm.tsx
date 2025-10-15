@@ -5,10 +5,13 @@ import React, { FormEvent, useEffect, useState } from "react"
 import { VendorInterface } from "@/app/types/modelInter/vendorInterface";
 import { universalCustomerId, userInfo } from "@/api/apiLib";
 import { CustomersInterface } from "@/app/types/modelInter/customerInterface";
+import { useRouter } from "next/navigation";
 
 const CreateVendorForm: React.FC = () => {
 
     const customerId: string = universalCustomerId;
+
+    const router = useRouter();
 
     const [vendor, setVendor] = useState<VendorInterface>({})
 
@@ -52,6 +55,9 @@ const CreateVendorForm: React.FC = () => {
                 const data = await response.json();
                 console.log('API Response:', data);
                 alert('Success, ' + data.username);
+
+                router.push(`/customer/vendor`)
+
             } catch (error) {
                 console.error('Error submitting form:', error);
             }
@@ -75,6 +81,14 @@ const CreateVendorForm: React.FC = () => {
                     onChange={handleChange}
                     type="text" 
                     placeholder="Shop name"/>
+
+                <input 
+                    id="description"
+                    name="description"
+                    value={vendor.description || ""}
+                    onChange={handleChange}
+                    type="text" 
+                    placeholder="Description"/>
                 
                 <input 
                     id="Email"

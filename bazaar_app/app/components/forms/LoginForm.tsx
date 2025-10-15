@@ -1,10 +1,13 @@
 
 "use client"
 
+import { useRouter } from "next/navigation"
 import React, { FormEvent, useState } from "react"
 // import { CustomersInterface } from "@/app/types/customerInterface";
 
 const LoginForm: React.FC = () => {
+
+    const router = useRouter()
 
     const [username, setUsername] = useState("")
     const [password, setPassword] = useState("");
@@ -30,6 +33,9 @@ const LoginForm: React.FC = () => {
                 const data = await response.text();
                 console.log('API Response:', data);
                 alert(data)
+
+                router.push(`/`)
+
             } catch (error) {
                 console.error('Error submitting form:', error);
             }

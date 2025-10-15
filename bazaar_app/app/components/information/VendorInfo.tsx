@@ -7,6 +7,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from 'next/navigation';
 import Tile from "../display/Tile";
 import PortfolioInfo from "./PortfoliosInfo";
+import Link from "next/link";
 
 
 const VendorInfo: React.FC = () => {
@@ -68,15 +69,20 @@ const VendorInfo: React.FC = () => {
             
             {/* <CustomerNav /> */}
 
-            <div className="w-max m-8 p-8 border rounded-md border-gray-100 bg-[var(--background_highlight)] shadow-sm">
+            <div className="w-full flex flex-col m-8 p-8 border rounded-md border-gray-100 bg-[var(--background_highlight)] shadow-sm gap-2">
 
                 <h1 className="py-2 text-2xl">Account Info: {vendor.shopName}</h1>
 
                 <p>Published: {published}</p>
 
+                <p className="text-lg">{vendor.description}</p>
+
+                <Link href={`/customer/vendor/edit?id=${vendor.id}`} className="border rounded-md px-1 w-min my-0.5">Edit</Link>
+
             </div>
 
             <PortfolioInfo vendor={vendor} />
+
         </div>
     )
 }

@@ -3,7 +3,7 @@
 import { PortfolioInterface } from "@/app/types/modelInter/PortfolioInterface";
 import { FormEvent, useEffect, useState } from "react";
 import DefaultBTN from "../buttons/DefaultBTN";
-import { getPortfolioById, universalCustomerId } from "@/api/apiLib";
+import { baseURL, getPortfolioById, universalCustomerId } from "@/api/apiLib";
 import { VendorInterface } from "@/app/types/modelInter/vendorInterface";
 import Link from "next/link";
 
@@ -17,6 +17,7 @@ const PortfolioInfo: React.FC<passVendor> = ({vendor}) => {
 
     const [portfolio, setPortfolio] = useState<PortfolioInterface>({});
     const [portfolios, setPortfolios] = useState<PortfolioInterface[]>([]);
+    const [refreshEffect, setRefreshEffect] = useState<boolean>(false)
     const [visible, setVisible] = useState('hidden')
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
@@ -50,7 +51,7 @@ const PortfolioInfo: React.FC<passVendor> = ({vendor}) => {
             }
             };
         fetchItems();
-    }, []);
+    }, [refreshEffect]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setPortfolio({ ...portfolio, [e.target.name]: e.target.value });
@@ -72,12 +73,38 @@ const PortfolioInfo: React.FC<passVendor> = ({vendor}) => {
                 const data = await response.json();
                 console.log('API Response:', data);
                 setVisible('hidden')
+                refreshEffect ? setRefreshEffect(false) : setRefreshEffect(true)
             } catch (error) {
                 console.error('Error submitting form:', error);
             }
         } else {
             alert("An error occured while creating your account.")
         }   
+    }
+
+    const deletePortfolio = async(
+        // event: FormEvent<HTMLFormElement>, 
+        id: number) => {
+
+        // event.preventDefault();
+
+        try {
+
+            const response = await fetch(`${baseURL}/portfolio/deleteportfolio?id=${id}`);
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`)
+            }
+            
+            const data = await response.text()
+            alert(data)
+
+            refreshEffect ? setRefreshEffect(false) : setRefreshEffect(true);
+
+        } catch (error) {
+            console.error('Error submitting form:', error);
+        }
+
     }
 
     const showPortfolio = () => {
@@ -89,27 +116,31 @@ const PortfolioInfo: React.FC<passVendor> = ({vendor}) => {
     }
 
     return (
-        <div className="w-max static m-8 p-8 border rounded-md border-gray-100 bg-[var(--background_highlight)] shadow-sm">
+        <div className="w-full static m-8 p-8 border rounded-md border-gray-100 bg-[var(--background_highlight)] shadow-sm">
             <h1 className="py-2 text-2xl">Your portfolios:</h1>
 
-            <ul className="flex flex-col items-start mb-2">
+            <ul className="flex flex-col items-start mb-2 gap-2">
                 {
                     portfolios.map((portfolio) => (
-                        <Link href={
+                        <div key={portfolio.id} className="w-full flex justify-between">
+
+                            <Link href={
                                 {pathname: '/customer/vendor/products', query: {
                                     id: portfolio.id,
                                     itemName: portfolio.portfolioName
                                 }}
-                            } 
-                            key={portfolio.id}>
-                            {portfolio.portfolioName}
-                        </Link>
+                                } >
+                                {portfolio.portfolioName}
+                            </Link>
+
+                            <DefaultBTN clickedFun={() => deletePortfolio(portfolio.id)} btnText="Delete" style="bg-red-500 text-white hover:text-yellow-200" />
+                        </div>
                     )) 
                 }
             </ul>
 
             <div>
-                <DefaultBTN btnText="Make One" clickedFun={showPortfolio} />
+                <DefaultBTN btnText="Make One" clickedFun={showPortfolio} style="bg-blue-500 text-white hover:text-green-300" />
             </div>
 
             <form onSubmit={createPortfolio} className={`absolute  ${visible} bg-white px-4 py-2 rounded-sm`}>

@@ -17,7 +17,7 @@ export default async function UserInfo() {
 
             <CustomerNav />
 
-            <div className="w-max m-8 p-8 border rounded-md border-gray-100 bg-[var(--background_highlight)] shadow-sm">
+            <div className="w-full m-8 p-8 border-white border-2 rounded-md bg-[var(--background)] shadow-sm">
 
                 <div className="w-max py-8 px-6 bg-[var(--background_highlight)] shadow-md">
 

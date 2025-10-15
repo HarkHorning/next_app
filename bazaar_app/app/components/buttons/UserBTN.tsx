@@ -11,7 +11,7 @@ export default async function UserBTN() {
 
     return (
         <Link href="/customer" className="flex items-center px-2 w-max py-1">
-            <p className="text-sm text-background font-semibold  hover:underline">Hi, {customer.firstName}</p>
+            <p className="text-sm text-foreground font-semibold  hover:underline">Hi, {customer.firstName}</p>
         </Link>
     )
 }
