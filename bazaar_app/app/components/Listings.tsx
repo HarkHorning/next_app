@@ -47,7 +47,7 @@ const Listings: React.FC = () => {
 
     return (
         <div className="w-full flex justify-center">
-            <div className="w-full flex-col mt-8">
+            <div className="w-full flex-col mt-6">
 
                 <div className="w-full flex justify-end gap-1 mb-1">
 

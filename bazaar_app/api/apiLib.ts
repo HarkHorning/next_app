@@ -1,48 +1,23 @@
 
+// 'use client'
+
 // import { CartInterface } from "@/app/types/cartInterface";
+import { signinCustomContext } from "@/app/context/Context";
 import { CartInterface } from "@/app/types/modelInter/cartInterface";
 import { CustomersInterface } from "@/app/types/modelInter/customerInterface";
 import { PortfolioInterface } from "@/app/types/modelInter/PortfolioInterface";
 import { ProductInterface } from "@/app/types/modelInter/productInterface";
 import { VendorInterface } from "@/app/types/modelInter/vendorInterface";
-import { ResponseCookies } from "next/dist/compiled/@edge-runtime/cookies";
-// import { cookies } from "next/headers";
-// import {SignJWT, jwtVerify} from 'jose';
-
 
 export const baseURL: string = "http://localhost:8080/api";
 
-export const universalCustomerId: string = "2";
+// const {signinInfo} = signinCustomContext();
 
-// const secretKey = "Secret"; // make env
-// const key = new TextEncoder().encode(secretKey);
-// const algorithStr: string = 'HS256';
+export let universalCustomerId: string = "2";
 
-// export async function encryptCookie(payload: any) {
-//     return await new SignJWT(payload)
-//     .setProtectedHeader({ alg: algorithStr})
-//     .setIssuedAt()
-//     .setExpirationTime('10 seconds from now')
-//     .sign(key);
-// }
-
-// export async function decryptCookie(input: string) {
-//     const {payload} = await jwtVerify(input, key, { algorithms: [algorithStr],});
-//     return payload;
-// }
-
-// export async function setAuthCookies(formData: FormData) {
-
-//     const user = {
-//         // id: formData.get('id'),
-//         id: "2",
-//         // username: formData.get('username')
-//     };
-//     const expires: Date = new Date(Date.now() + 10 * 1000);
-//     const session = {user, expires};
-
-//     (await cookies()).set('session', session, {expires, httpOnly: true})
-// }
+export const setUniversalCustomerId = (id: string) => {
+    universalCustomerId = id
+}
 
 export async function userInfo(id: string): Promise<CustomersInterface> {
 

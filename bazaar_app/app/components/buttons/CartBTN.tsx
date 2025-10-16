@@ -2,7 +2,7 @@
 
 
 import { universalCustomerId } from "@/api/apiLib";
-import { cartCustomContext } from "@/app/api/Context";
+import { cartCustomContext, signinCustomContext } from "@/app/context/Context";
 // import { CartInterface } from "@/app/types/cartInterface";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -17,8 +17,7 @@ const CartBTN: React.FC = () => {
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const {cartUpdate} = cartCustomContext();
-
-
+    
 
     useEffect(() => {
         const fetchItems = async () => {
@@ -35,7 +34,7 @@ const CartBTN: React.FC = () => {
             }
         };
         fetchItems();
-    }, [cartUpdate]);
+    }, [cartUpdate, universalCustomerId]);
 
     console.log(cartUpdate)
 
@@ -45,7 +44,7 @@ const CartBTN: React.FC = () => {
             {/* <div className="text-md font-bold text-white">
                 {total}
             </div> */}
-            <div className="bg-pink-500 text-white rounded-md w-5 h-5 flex justify-center items-center text-sm font-bold absolute right-0 top-0.5 ">{cartNum}</div>
+            <div className="bg-pink-500 text-white rounded-md w-5 h-5 flex justify-center items-center text-sm font-bold absolute right-0 top-0 ">{cartNum}</div>
         </Link>
     )
 }

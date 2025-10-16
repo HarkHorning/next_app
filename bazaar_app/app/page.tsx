@@ -8,7 +8,7 @@ import ItemsFilter from "./components/miniComponents/ItemsFilter";
 import NavBar from "./components/navigation/NavBar";
 import SubNavBar from "./components/navigation/SubNavBar";
 import { ListingsInterface } from "./types/modelInter/listingsInterface";
-import { CartContext } from "@/api/Context";
+// import { CartContext } from "@/api/Context";
 
 
 export default async function Home() {  

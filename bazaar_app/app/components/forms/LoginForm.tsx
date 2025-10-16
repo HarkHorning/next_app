@@ -1,27 +1,61 @@
+'use client'
 
-"use client"
-
-import { useRouter } from "next/navigation"
-import React, { FormEvent, useState } from "react"
-// import { CustomersInterface } from "@/app/types/customerInterface";
+import { getSession, setAuthCookies } from "@/app/api/Cookies"
+import { cartCustomContext, signinCustomContext } from "@/app/context/Context"
+import { setCookie } from "@/app/customer/login/page"
+import { passFunctionInter } from "@/app/types/functionalInter/ServerFunctionInterface"
+import { redirect } from "next/navigation"
+import React, { FormEvent, useActionState, useEffect, useState } from "react"
 
 const LoginForm: React.FC = () => {
 
-    const router = useRouter()
+    const {signinInfo, setSigninInfo} = signinCustomContext();
+    const {setCartUpdate} = cartCustomContext();
 
-    const [username, setUsername] = useState("")
-    const [password, setPassword] = useState("");
+    // console.log(signinInfo)
+
+    useEffect(() => {
+            const fetchItems = async () => {
+              try {
+                // const session = await formAction();
+                    const session = await getSession()
+                    console.log(signinInfo)
+                } catch (err: any) {
+            //   setError(err.message);
+            } finally {
+                //   setLoading(false);
+            }
+        };
+        fetchItems();
+    }, []);
+
+    const [username, setUsername] = useState<string>("");
+    let [password, setPassword] = useState<string>("");
 
     // const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     //     setCustomer({ ...customer, [e.target.name]: e.target.value });
     // };
 
+    // function assertIsNumber(value: unknown): asserts value is number {
+    //     if (typeof value !== "number") {
+    //         throw new Error("Invalid login.");
+    //     }
+    // }
+
     const checkAccount = async (event: FormEvent<HTMLFormElement>) => {
-        
+
+        // "use server"
+
+        event.preventDefault();
+
+        // function assertIsNumber(value: unknown): asserts value is number {
+        //     if (typeof value !== "number") {
+        //         throw new Error("Invalid login.");
+        //     }
+        // }
         
         if (username != null && password != null) {
 
-            event.preventDefault();
             try {
                 const response = await fetch(`http://localhost:8080/api/customer/signin?pwd=${password}&username=${username}`, {
                     method: 'POST',
@@ -34,7 +68,13 @@ const LoginForm: React.FC = () => {
                 console.log('API Response:', data);
                 alert(data)
 
-                router.push(`/`)
+                setSigninInfo(Number(data))
+
+                await setCookie(Number(data), username, password)
+
+                setCartUpdate(previous => !previous)
+
+                redirect('/')
 
             } catch (error) {
                 console.error('Error submitting form:', error);
@@ -43,7 +83,6 @@ const LoginForm: React.FC = () => {
             alert(`Must enter username: ${username} and password: ${password}`)
         }
     }
-
 
     return (
 
@@ -81,6 +120,8 @@ const LoginForm: React.FC = () => {
 
             </form>
         
+            {/* <pre>{JSON.stringify(session, null, 2)}</pre> */}
+            
         </div>
 
     )
