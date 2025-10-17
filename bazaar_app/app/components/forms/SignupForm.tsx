@@ -3,8 +3,11 @@
 
 import React, { FormEvent, useState } from "react"
 import { CustomersInterface } from "@/app/types/modelInter/customerInterface";
+import { useRouter } from "next/navigation";
 
 const SignupForm: React.FC = () => {
+
+    const router = useRouter()
 
     const [customer, setCustomer] = useState<CustomersInterface>({})
 
@@ -35,6 +38,7 @@ const SignupForm: React.FC = () => {
                 const data = await response.json();
                 console.log('API Response:', data);
                 alert('Success, ' + data.username);
+                router.push("/customer/login")
             } catch (error) {
                 console.error('Error submitting form:', error);
             }

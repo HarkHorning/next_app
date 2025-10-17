@@ -85,7 +85,7 @@ const CartInfo: React.FC = () => {
 
                                     <RemoveProductBTN productId={item.product.id}/>
 
-                                    <ChangeQuantity productId={item.product.id}/>
+                                    {/* <ChangeQuantity productId={item.product.id}/> */}
 
                                 </div>
                             </div>

@@ -45,21 +45,26 @@ const OrderInfo: React.FC = () => {
     if (order === undefined) { return <p>No Carts</p>}
 
     return (
-        <div className="w-full flex-col justify-items-center mt-8">
+        <div className="w-11/12 flex-col justify-items-center mt-8">
+
+            <div className="w-max">
+
+            <h1 className="text-2xl mb-2">Your orders:</h1>
+
             <ul>
                 {order?.map((cart) => (
-                    <div key={cart?.id} className="mb-6">
+                    <div key={cart?.id} className="mb-6 border p-4">
 
-                        <h1 className="font-black">{cart?.orderTrackingNumber}</h1>
-                        <h1 className="font-black">Status: {cart?.status}</h1>
+                        <h1 className="font-black">Tracking Number: {cart?.orderTrackingNumber}</h1>
+                        <h1 className="font-black mb-2">Status: {cart?.status}</h1>
 
                         <ul>
                             {cart?.orderedCartItems?.map((item) => (
-                                <Link key={item?.id} href={`/product?id=${item?.product?.id}`} className="flex">
+                                <Link key={item?.id} href={`/product?id=${item?.product?.id}`} className="flex w-min">
                                     <img 
                                         src={`${item?.product?.productURL}`}
                                         alt="image"
-                                        className="object-cover w-1/2 bg-white rounded-md mb-1" />
+                                        className="object-cover bg-white rounded-md mb-1" />
                                     
                                     <div className="flex justify-between pb-2">
                                         <h2 className="text-md font-semibold pl-4 ">{item?.product?.productName}</h2>
@@ -71,6 +76,8 @@ const OrderInfo: React.FC = () => {
                     </div>
                 ))}
             </ul>
+
+            </div>
         </div>
     )
 }

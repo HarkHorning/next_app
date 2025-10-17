@@ -16,6 +16,7 @@ const CartBTN: React.FC = () => {
     
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
+    const {signinInfo} = signinCustomContext();
     const {cartUpdate} = cartCustomContext();
     
 
@@ -25,7 +26,13 @@ const CartBTN: React.FC = () => {
                 const res = await fetch(`http://localhost:8080/api/cart/cartsizebyid?id=${uniCustId}`);
                 
                 const data: string = await res.text()
-                setCartNum(Number(data));
+                
+
+                if (Number.isNaN(Number(data))) {
+                    setCartNum(0)
+                } else {
+                    setCartNum(Number(data));
+                }
                                 
             } catch (err: any) {
                 setError(err.message);
@@ -34,9 +41,8 @@ const CartBTN: React.FC = () => {
             }
         };
         fetchItems();
-    }, [cartUpdate, universalCustomerId]);
+    }, [signinInfo, cartUpdate]);
 
-    console.log(cartUpdate)
 
     return (
         <Link href="/customer/cart" className="mx-2 flex items-center relative gap-1.5">

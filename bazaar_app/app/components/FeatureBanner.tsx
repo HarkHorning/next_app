@@ -21,7 +21,7 @@ const FeatureBanner: React.FC<StrPassInterface> = ({str}) => {
 
                 <p className=" font-light px-1">From over three industry leaders.</p>
 
-                <Link href={"/"} className="bg-cyan-700 font-medium px-8 py-2 w-max" >Start Shopping</Link>
+                <Link href={"/search?filter=camera"} className="bg-cyan-700 font-medium px-8 py-2 w-max" >Start Shopping</Link>
 
             </div>
 

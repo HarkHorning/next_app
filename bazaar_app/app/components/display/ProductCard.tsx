@@ -17,14 +17,10 @@ const ProductCard: React.FC<ProductInterface> = ({
             key={id} 
             href={`/product?id=${id}`}
             className="hover:shadow-md  rounded-md bg-white "
-            // 
             >
                 <div 
                     className="flex flex-col gap-1">
-                {/* <img 
-                    src={`${productURL}`}
-                    alt="image"
-                    className=" object-cover w-full bg-white rounded-t-md" /> */}
+
                 <BasicImg 
                     url={`${productURL}`} 
                     style="object-cover w-full bg-white rounded-t-md" 

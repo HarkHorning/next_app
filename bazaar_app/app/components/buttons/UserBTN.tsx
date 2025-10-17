@@ -7,7 +7,7 @@ import Link from "next/link";
 import { CustomersInterface } from "../../types/modelInter/customerInterface";
 import { cartCustomContext, signinCustomContext } from "@/app/context/Context";
 import { useEffect, useState } from "react";
-import { getCookie } from "@/app/customer/login/page";
+import { getCookie, getCookieId } from "@/app/customer/login/page";
 
 const UserBTN: React.FC = () => {
 
@@ -16,16 +16,19 @@ const UserBTN: React.FC = () => {
     
     const [customer, setCustomer] = useState<CustomersInterface>()
 
+    let id: string = universalCustomerId;
+
     useEffect(() => {
         const fetchItems = async () => {
             try {
                 // const session = await formAction();
-                const cook = await getCookie();
-                let id = signinInfo
-                if (cook !== null) {
-                    id = cook?.user.id
-                    setSigninInfo(id);
-                    setUniversalCustomerId(String(id))
+                const sessionId = await getCookieId();
+                if (!Number.isNaN(Number(signinInfo))) {
+                    id = String(signinInfo)
+                }
+                if (sessionId !== null) {
+                    setSigninInfo(sessionId);
+                    setUniversalCustomerId(String(sessionId))
                 }
                 // console.log( cook?.user.id, "TE")
                 const response: CustomersInterface = await userInfo(String(id) || "2");

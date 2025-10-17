@@ -4,10 +4,12 @@ import { getSession, setAuthCookies } from "@/app/api/Cookies"
 import { cartCustomContext, signinCustomContext } from "@/app/context/Context"
 import { setCookie } from "@/app/customer/login/page"
 import { passFunctionInter } from "@/app/types/functionalInter/ServerFunctionInterface"
-import { redirect } from "next/navigation"
+import { redirect, useRouter } from "next/navigation"
 import React, { FormEvent, useActionState, useEffect, useState } from "react"
 
 const LoginForm: React.FC = () => {
+
+    const router = useRouter();
 
     const {signinInfo, setSigninInfo} = signinCustomContext();
     const {setCartUpdate} = cartCustomContext();
@@ -31,16 +33,6 @@ const LoginForm: React.FC = () => {
 
     const [username, setUsername] = useState<string>("");
     let [password, setPassword] = useState<string>("");
-
-    // const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    //     setCustomer({ ...customer, [e.target.name]: e.target.value });
-    // };
-
-    // function assertIsNumber(value: unknown): asserts value is number {
-    //     if (typeof value !== "number") {
-    //         throw new Error("Invalid login.");
-    //     }
-    // }
 
     const checkAccount = async (event: FormEvent<HTMLFormElement>) => {
 
@@ -74,7 +66,7 @@ const LoginForm: React.FC = () => {
 
                 setCartUpdate(previous => !previous)
 
-                redirect('/')
+                router.push('/')
 
             } catch (error) {
                 console.error('Error submitting form:', error);

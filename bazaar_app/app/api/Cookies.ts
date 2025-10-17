@@ -47,6 +47,6 @@ export async function updateSession(request: NextRequest) {
     return res;
 }
 
-// export async function endCookie() {
-//     cookies().set('session', '', {expires: new Date(0)})
-// }
+export async function endCookie() {
+    (await cookies()).set('session', '', {expires: new Date(0)})
+}

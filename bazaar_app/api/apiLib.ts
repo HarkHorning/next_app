@@ -3,6 +3,7 @@
 
 // import { CartInterface } from "@/app/types/cartInterface";
 import { signinCustomContext } from "@/app/context/Context";
+import { getCookie } from "@/app/customer/login/page";
 import { CartInterface } from "@/app/types/modelInter/cartInterface";
 import { CustomersInterface } from "@/app/types/modelInter/customerInterface";
 import { PortfolioInterface } from "@/app/types/modelInter/PortfolioInterface";
@@ -12,6 +13,30 @@ import { VendorInterface } from "@/app/types/modelInter/vendorInterface";
 export const baseURL: string = "http://localhost:8080/api";
 
 // const {signinInfo} = signinCustomContext();
+
+// export let CustomerId: string = "2";
+
+// if (CustomerId === "2") {
+
+//     async function funky() {
+        
+//         const coo = getCookie();
+
+//         try {
+
+//             if (coo !== null) {
+//                 CustomerId = String(coo?.user.id);
+//                 console.log("TESTINGSIIDNSF")
+//             }
+//         } catch (err: any) {
+            
+//             console.log("FAILEDINDNKNSDF")
+
+//             throw new Error(err);
+//         }
+//     }
+//     funky()
+// }
 
 export let universalCustomerId: string = "2";
 
