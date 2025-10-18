@@ -2,6 +2,7 @@
 
 import { universalCustomerId } from "@/api/apiLib";
 import { cartCustomContext, signinCustomContext } from "@/app/context/Context";
+import { useRouter } from "next/navigation";
 
 interface prodId {
     data: string
@@ -13,6 +14,7 @@ const addToCart: React.FC<prodId> = ({ data }) => {
 
     const { setCartUpdate } = cartCustomContext();
     const {signinInfo} = signinCustomContext();
+    const router = useRouter();
 
 
     async function add() {
@@ -22,18 +24,25 @@ const addToCart: React.FC<prodId> = ({ data }) => {
         if (prodId) {productId = prodId}
 
         try {
+
+            if (signinInfo === null || signinInfo === undefined) {
+
+                router.push("/customer/login")
+            } else {
             
-            const response = await fetch(`http://localhost:8080/api/cart/additem?ca_id=${String(signinInfo)}&pr_id=${productId}`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                }
-            });
+                const response = await fetch(`http://localhost:8080/api/cart/additem?ca_id=${String(signinInfo)}&pr_id=${productId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
 
-            const data = await response.text();
-            alert(data);
+                const data = await response.text();
+                alert(data);
 
-            setCartUpdate(prevState => !prevState)
+                setCartUpdate(prevState => !prevState)
+
+            }
 
         } catch (error) {
             console.error('Error adding to cart:', error);

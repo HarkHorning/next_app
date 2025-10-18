@@ -57,16 +57,23 @@ const LoginForm: React.FC = () => {
                 });
 
                 const data = await response.text();
-                console.log('API Response:', data);
-                alert(data)
 
-                setSigninInfo(Number(data))
+                if (data !== "Username or password is empty" 
+                    && data !== "No match found for username or password") {
 
-                await setCookie(Number(data), username, password)
+                    console.log('API Response:', "Successful signin");
 
-                setCartUpdate(previous => !previous)
+                    setSigninInfo(Number(data))
 
-                router.push('/')
+                    await setCookie(Number(data), username, password)
+
+                    setCartUpdate(previous => !previous)
+
+                    router.push('/')
+
+                } else {
+                    alert("Your password or username is incorrect.")
+                }
 
             } catch (error) {
                 console.error('Error submitting form:', error);

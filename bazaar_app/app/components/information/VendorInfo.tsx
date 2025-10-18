@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation';
 import Tile from "../display/Tile";
 import PortfolioInfo from "./PortfoliosInfo";
 import Link from "next/link";
+import { signinCustomContext } from "@/app/context/Context";
 
 
 const VendorInfo: React.FC = () => {
@@ -16,6 +17,8 @@ const VendorInfo: React.FC = () => {
     let published: string = "false";
     
     const router = useRouter();
+
+    const { signinInfo } = signinCustomContext();
 
     const [vendor, setVendor] = useState<VendorInterface>();
     const [loading, setLoading] = useState<boolean>(true);
@@ -45,6 +48,10 @@ const VendorInfo: React.FC = () => {
     const navigateToCreateVendor = () => {
         router.push('/customer/vendor/create');
     };
+
+     const navigateToSignin = () => {
+        router.push('/customer/login');
+    };
   
     if (loading) return <p>Loading items...</p>;
     
@@ -60,6 +67,11 @@ const VendorInfo: React.FC = () => {
                 </div>
             </div>
         )
+    } else if (signinInfo === null || signinInfo === undefined) {
+
+        navigateToSignin()
+
+        return (<div>You must signin</div>)
     }
 
     if (error) return <p>Error: {error}</p>;

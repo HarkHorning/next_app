@@ -20,6 +20,11 @@ export const getCookieId = async () => {
     return await sesh?.user?.id;
 }
 
+export const getCookieId2 = async () => {
+    const sesh = await getSession()
+    return await sesh;
+}
+
 export const endSession = async () => {
     await endCookie();
 }

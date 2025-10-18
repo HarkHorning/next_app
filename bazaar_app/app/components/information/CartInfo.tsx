@@ -9,7 +9,8 @@ import RemoveProductBTN from "../../components/buttons/RemoveProductBTN";
 import ChangeQuantity from "../buttons/ChangeQuantity";
 import BuyCartBTN from "@/app/components/buttons/BuyCartBTN";
 import { CartInterface } from "@/app/types/modelInter/cartInterface";
-import { cartCustomContext } from "@/app/context/Context";
+import { cartCustomContext, signinCustomContext } from "@/app/context/Context";
+import { useRouter } from "next/navigation";
 
 const CartInfo: React.FC = () => {
 
@@ -18,15 +19,24 @@ const CartInfo: React.FC = () => {
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const {cartUpdate} = cartCustomContext();
+    const { signinInfo } = signinCustomContext();
+    const router = useRouter();
 
 
     useEffect(() => {
         const fetchItems = async () => {
             try {
 
-                const cart: CartInterface = await userCart(uniCustId);
+                if (signinInfo === null || signinInfo === undefined) {
 
-                setCart(cart);
+                    router.push("/customer/login")
+                } else {
+
+                    const cart: CartInterface = await userCart(uniCustId);
+
+                    setCart(cart);
+                
+                }
 
             } catch (err: any) {
                 setError(err.message);

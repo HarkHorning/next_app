@@ -87,7 +87,7 @@ const ProductInfo: React.FC = () => {
 
                         <AddToCart data={product?.id}/>
 
-                        <button className="rounded-md px-2 py-0.5 bg-green-700 hover:bg-green-800 text-white font-semibold">Buy now</button>
+                        {/* <button className="rounded-md px-2 py-0.5 bg-green-700 hover:bg-green-800 text-white font-semibold">Buy now</button> */}
 
                     </div>
 

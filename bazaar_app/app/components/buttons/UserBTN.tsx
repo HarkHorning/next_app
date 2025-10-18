@@ -7,7 +7,7 @@ import Link from "next/link";
 import { CustomersInterface } from "../../types/modelInter/customerInterface";
 import { cartCustomContext, signinCustomContext } from "@/app/context/Context";
 import { useEffect, useState } from "react";
-import { getCookie, getCookieId } from "@/app/customer/login/page";
+import { getCookie, getCookieId, getCookieId2 } from "@/app/customer/login/page";
 
 const UserBTN: React.FC = () => {
 

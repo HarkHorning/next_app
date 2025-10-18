@@ -9,4 +9,6 @@ export interface ProductInterface {
     productURL?: string
     portfolio?: PortfolioInterface,
     amountSold?: number
+    created?: Date
+    modified?: Date
 }
