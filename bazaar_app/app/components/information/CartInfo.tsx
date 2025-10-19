@@ -27,7 +27,9 @@ const CartInfo: React.FC = () => {
         const fetchItems = async () => {
             try {
 
-                if (signinInfo === null || signinInfo === undefined) {
+                console.log(signinInfo, " alkdsjf;alsflsaf;kjsa")
+                
+                if (signinInfo === null || signinInfo === undefined || signinInfo === -1 || signinInfo === 2 || uniCustId == "2") {
 
                     router.push("/customer/login")
                 } else {
