@@ -12,8 +12,16 @@ export const getCookie = async () => {
 }
 
 export const getCookieId = async () => {
-    const sesh = await getSession()
-    return await sesh?.user?.id;
+
+    interface userInterface {
+        id: string
+        username: string,
+        password: string
+    };
+
+    const sesh: userInterface = await getSession() as userInterface;
+
+    return sesh?.id;
 }
 
 export const getCookieId2 = async () => {
