@@ -3,7 +3,7 @@
 
 // import { CartInterface } from "@/app/types/cartInterface";
 import { signinCustomContext } from "@/app/context/Context";
-import { getCookie } from "@/app/customer/login/page";
+// import { getCookie } from "@/app/customer/login/page";
 import { CartInterface } from "@/app/types/modelInter/cartInterface";
 import { CustomersInterface } from "@/app/types/modelInter/customerInterface";
 import { PortfolioInterface } from "@/app/types/modelInter/PortfolioInterface";
