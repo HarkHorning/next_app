@@ -13,7 +13,20 @@ const CreateVendorForm: React.FC = () => {
 
     const router = useRouter();
 
-    const [vendor, setVendor] = useState<VendorInterface>({})
+    const standInVendor: VendorInterface = {
+        id: -1,
+        customer: {},
+        shopName: "name",
+        description: "string",
+        email: "string",
+        phone: "string",
+        avatarURL: "/SingleCamera.jpg",
+        published: false,
+        created: new Date(),
+        modified: new Date()
+    }
+
+    const [vendor, setVendor] = useState<VendorInterface>(standInVendor)
 
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
