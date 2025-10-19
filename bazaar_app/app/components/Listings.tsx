@@ -15,8 +15,17 @@ const Listings: React.FC = () => {
     // const { innerWidth : scrWidth } = window;
     const cols = 5;
 
+    const listingBlank: ListingsInterface = {
+        id: 1,
+        productName: "",
+        productPrice: 1,
+        description: "",
+        productRating: 1,
+        productURL: "/SingleCamera.jpg"
+    }
+
     const [displayQuantity, setDisplayQuantity] = useState<number>(5 * 2 - 1);
-    const [listings, setListings] = useState<ListingsInterface[]>({})
+    const [listings, setListings] = useState<ListingsInterface[]>([listingBlank])
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
 
