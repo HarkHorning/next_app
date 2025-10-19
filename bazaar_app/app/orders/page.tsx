@@ -9,7 +9,7 @@ export default async function Orders() {
             
             <NavBar />
 
-            <div className="w-11/12 bg-[var(--background_highlight)] shadow-sm">
+            <div className="w-full m-8 bg-[var(--background_highlight)] shadow-sm">
             
                 <OrderInfo />
 

@@ -3,11 +3,16 @@ import React from "react";
 import CustomerNav from "../navigation/CustomerNav";
 import { universalCustomerId, userInfo } from "@/api/apiLib";
 import { CustomersInterface } from "@/app/types/modelInter/customerInterface";
+import { getCookieId } from "@/app/customer/login/page";
 
 
 export default async function UserInfo() {
 
-    const uniCustId: string = universalCustomerId;
+    let uniCustId: string = universalCustomerId;
+    const sessId = await getCookieId();
+    if (sessId !== null) {
+        uniCustId = String(sessId)
+    }
     const customer: CustomersInterface = await userInfo(uniCustId);
 
     return (

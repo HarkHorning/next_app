@@ -2,7 +2,7 @@
 
 
 import { universalCustomerId } from "@/api/apiLib";
-import { cartCustomContext } from "@/app/api/Context";
+import { cartCustomContext, signinCustomContext } from "@/app/context/Context";
 // import { CartInterface } from "@/app/types/cartInterface";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -16,17 +16,24 @@ const CartBTN: React.FC = () => {
     
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
+    const {signinInfo} = signinCustomContext();
     const {cartUpdate} = cartCustomContext();
-
-
+    
 
     useEffect(() => {
         const fetchItems = async () => {
             try {
+
                 const res = await fetch(`http://localhost:8080/api/cart/cartsizebyid?id=${uniCustId}`);
                 
                 const data: string = await res.text()
-                setCartNum(Number(data));
+                
+
+                if (Number.isNaN(Number(data))) {
+                    setCartNum(0)
+                } else {
+                    setCartNum(Number(data));
+                }
                                 
             } catch (err: any) {
                 setError(err.message);
@@ -35,9 +42,8 @@ const CartBTN: React.FC = () => {
             }
         };
         fetchItems();
-    }, [cartUpdate]);
+    }, [signinInfo, cartUpdate]);
 
-    console.log(cartUpdate)
 
     return (
         <Link href="/customer/cart" className="mx-2 flex items-center relative gap-1.5">
@@ -45,7 +51,7 @@ const CartBTN: React.FC = () => {
             {/* <div className="text-md font-bold text-white">
                 {total}
             </div> */}
-            <div className="bg-pink-500 text-white rounded-md w-5 h-5 flex justify-center items-center text-sm font-bold absolute right-0 top-0.5 ">{cartNum}</div>
+            <div className="bg-pink-500 text-white rounded-md w-5 h-5 flex justify-center items-center text-sm font-bold absolute right-0 top-0 ">{cartNum}</div>
         </Link>
     )
 }

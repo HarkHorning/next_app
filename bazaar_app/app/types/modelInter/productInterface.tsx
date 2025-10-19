@@ -7,5 +7,8 @@ export interface ProductInterface {
     description?: string,
     productRating?: number,
     productURL?: string
-    portfolio: PortfolioInterface
+    portfolio?: PortfolioInterface,
+    amountSold?: number
+    created?: Date
+    modified?: Date
 }

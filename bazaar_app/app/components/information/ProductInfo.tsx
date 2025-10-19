@@ -22,7 +22,6 @@ const ProductInfo: React.FC = () => {
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     
-
     
     useEffect(() => {
         const fetchItems = async () => {
@@ -59,7 +58,9 @@ const ProductInfo: React.FC = () => {
                 
                 <div className="flex flex-col gap-2">
 
-                    <BasicImg str={`${product?.productURL}`} />
+                    <BasicImg url={`${product?.productURL}`} 
+                    style="object-cover w-full bg-white rounded-t-md" 
+                    wid={200} hei={200} alt=""  />
 
                     <div className="grid grid-cols-5 gap-1 w-full h-12">
 
@@ -86,7 +87,7 @@ const ProductInfo: React.FC = () => {
 
                         <AddToCart data={product?.id}/>
 
-                        <button className="rounded-md px-2 py-0.5 bg-green-700 hover:bg-green-800 text-white font-semibold">Buy now</button>
+                        {/* <button className="rounded-md px-2 py-0.5 bg-green-700 hover:bg-green-800 text-white font-semibold">Buy now</button> */}
 
                     </div>
 

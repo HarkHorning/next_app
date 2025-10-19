@@ -3,6 +3,7 @@ import Footer from "@/app/components/header_footer/Footer";
 import NavBar from "@/app/components/navigation/NavBar";
 import CartInfo from "@/app/components/information/CartInfo";
 import React from "react"
+import { getSession, setAuthCookies } from "@/app/api/Cookies";
 
 
 export default async function Cart() {
@@ -12,9 +13,11 @@ export default async function Cart() {
 
             <NavBar />
 
-            <div className="w-11/12 bg-[var(--background_highlight)] shadow-sm flex justify-center">
+            <div className="w-11/12 bg-[var(--background_highlight)] shadow-sm flex justify-center mt-2">
             
-                <CartInfo />
+                <CartInfo
+                //  func={setCookie} 
+                 />
 
             </div>
 

@@ -11,7 +11,7 @@ export default async function Product() {
 
             <NavBar />
 
-            <div className="w-11/12 bg-[var(--background_highlight)] shadow-sm">
+            <div className="w-11/12 m-8 bg-[var(--background_highlight)] shadow-sm">
             
                 <ProductInfo />
 

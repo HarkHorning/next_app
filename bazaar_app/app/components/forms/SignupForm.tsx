@@ -3,8 +3,12 @@
 
 import React, { FormEvent, useState } from "react"
 import { CustomersInterface } from "@/app/types/modelInter/customerInterface";
+import { useRouter } from "next/navigation";
+// import { encryptPWD } from "@/app/api/Encryption";
 
 const SignupForm: React.FC = () => {
+
+    const router = useRouter()
 
     const [customer, setCustomer] = useState<CustomersInterface>({})
 
@@ -14,16 +18,18 @@ const SignupForm: React.FC = () => {
         setCustomer({ ...customer, [e.target.name]: e.target.value });
     };
 
-    // const handlePChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    //     setPassword(password);
-    // };
 
-    const createAccount = async (event: FormEvent<HTMLFormElement>) => {
+    const signin = async (event: FormEvent<HTMLFormElement>) => {
         
-        if (customer.username != null) {
+        if (customer.username != null && password != null) {
 
             event.preventDefault();
             try {
+
+                // const pwd: string = "password";
+                // const encryptedPWD = encryptPWD(pwd)
+
+
                 const response = await fetch(`http://localhost:8080/api/customer/signup?pwd=${password}`, {
                     method: 'POST',
                     headers: {
@@ -35,11 +41,12 @@ const SignupForm: React.FC = () => {
                 const data = await response.json();
                 console.log('API Response:', data);
                 alert('Success, ' + data.username);
+                router.push("/customer/login")
             } catch (error) {
                 console.error('Error submitting form:', error);
             }
         } else {
-            alert("Must enter username and password")
+            alert("Must enter a username and password")
         }
     }
 
@@ -50,9 +57,11 @@ const SignupForm: React.FC = () => {
             
             <h1 className="my-4 font-bold">Sign up</h1>
             
-            <form onSubmit={createAccount} className="grid gap-4" >
+            <form onSubmit={signin} className="grid gap-4" >
                 
                 <input 
+                    required
+                    minLength={8}
                     id="username"
                     name="username"
                     value={customer.username}
@@ -61,6 +70,10 @@ const SignupForm: React.FC = () => {
                     placeholder="Username"/>
 
                 <input 
+                    required={true}
+                    minLength={12}
+                    maxLength={20}
+                    // pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,12}$"
                     id="password"
                     name="password"
                     value={password}
@@ -69,33 +82,37 @@ const SignupForm: React.FC = () => {
                     placeholder="Password"/>
                 
                 <input 
+                    required
                     id="firstName"
                     name="firstName"
-                    value={customer.firstName}
+                    value={customer.firstName || ""}
                     onChange={handleChange}
                     type="text" 
                     placeholder="First name"/>
                 
                 <input 
+                    required
                     id="lastName"
                     name="lastName"
-                    value={customer.lastName}
+                    value={customer.lastName || ""}
                     onChange={handleChange}
                     type="text" 
                     placeholder="Last name"/>
                 
                 <input 
+                    required
                     id="phone"
                     name="phone"
-                    value={customer.phone}
+                    value={customer.phone || ""}
                     onChange={handleChange}
                     type="text" 
                     placeholder="Phone number"/>
                 
                 <input  
+                    required
                     id="address"
                     name="address"
-                    value={customer.address}
+                    value={customer.address || ""}
                     onChange={handleChange}
                     type="text" 
                     placeholder="Address"/>

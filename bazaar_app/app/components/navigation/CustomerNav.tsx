@@ -1,5 +1,7 @@
 import Link from "next/link";
 import VendorBTN from "../buttons/VendorBTN";
+import DefaultBTN from "../buttons/DefaultBTN";
+import LogoutBTN from "../buttons/LogOutBtn";
 
 
 export default function CustomerNav() {
@@ -12,17 +14,19 @@ export default function CustomerNav() {
 
             <Link 
                 href="/customer/editcustomer" 
-                className="py-0.5 px-2 pr-2 font-bold rounded-sm inset-shadow-sm inset-shadow-blue-300 bg-blue-400 shadow-lg text-white hover:inset-shadow-blue-400 hover:shadow-none">
+                className="border rounded-sm px-2 font-semibold hover:text-gray-500 hover:border-gray-200">
                     Edit profile</Link>
 
             <Link 
                 href="/customer/login" 
-                className="py-0.5 px-2 pr-2 font-bold rounded-sm inset-shadow-sm inset-shadow-blue-300 bg-blue-400 shadow-lg text-white hover:inset-shadow-blue-400 hover:shadow-none">
+                className="border rounded-sm px-2 font-semibold hover:text-gray-500 hover:border-gray-200">
                     Login</Link>
+
+            <LogoutBTN />
 
             <Link 
                 href="/customer/signup" 
-                className="py-0.5 px-2 font-bold rounded-sm inset-shadow-sm inset-shadow-blue-300 bg-blue-400 shadow-lg text-white hover:inset-shadow-blue-400 hover:shadow-none">
+                className="border rounded-sm px-2 font-semibold hover:text-gray-500 hover:border-gray-200">
                     Sign up</Link>
 
         </div>

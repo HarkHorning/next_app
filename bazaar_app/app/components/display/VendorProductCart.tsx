@@ -15,7 +15,7 @@ const VendorProductCard: React.FC<ProductInterface> = ({
             href={{pathname: '/customer/vendor/editproduct', query: {
                     id: id,
                 }}}
-            className="hover:shadow-md shadow-sm rounded-md bg-white "
+            className="hover:shadow-md w-full shadow-sm rounded-md bg-white "
         >
             <div 
             className="flex flex-col gap-2"
@@ -23,7 +23,7 @@ const VendorProductCard: React.FC<ProductInterface> = ({
                 <img 
                     src={`${productURL}`}
                     alt="image"
-                    className=" object-cover w-1/2 bg-white rounded-t-md" />
+                    className=" object-cover w-1/4 bg-white rounded-t-md" />
 
                 
                 <div className="flex justify-between pb-2">

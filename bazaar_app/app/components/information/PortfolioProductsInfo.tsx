@@ -72,7 +72,7 @@ const PortfolioProductsInfo: React.FC = () => {
     }
 
     return (
-        <div className="w-max static m-8 p-8 border rounded-md border-gray-100 bg-[var(--background_highlight)] shadow-sm">
+        <div className="w-full static m-8 p-8 border rounded-md border-gray-100 bg-[var(--background_highlight)] shadow-sm">
             <h1 className="py-2 text-2xl">Products attached to {itemName}:</h1>
 
             <ul>

@@ -10,7 +10,7 @@ export default function Footer() {
 
             <div className="grid grid-cols-3 place-items-center gap-2">
 
-                <Link href={"/"} className="text-xl font-bold hover:underline">Bazaar</Link>
+                <Link href={"/"} className="text-3xl font-bold hover:underline bg-gradient-to-r from-blue-500 via-green-500 to-red-400 inline-block text-transparent bg-clip-text">Bazaar.</Link>
 
                 <div></div>
 

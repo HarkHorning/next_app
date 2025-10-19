@@ -47,7 +47,7 @@ const SearchInfo: React.FC = () => {
     }, [filter]);
 
     return (
-        <div className="flex gap-4">
+        <div className="flex gap-4 max-w-full">
 
             <ItemsFilter />
 
@@ -64,7 +64,8 @@ const SearchInfo: React.FC = () => {
                         <div 
                             className="flex gap-2">
 
-                            <BasicImg str={`${listing?.productURL}`} />
+                            <BasicImg url={`${listing?.productURL}`} style="object-cover bg-white rounded-t-md" 
+                                wid={140} hei={140} alt="" />
                             
                             <div className="w-full">
                                 <div className="flex w-full justify-between mb-3 text-lg">

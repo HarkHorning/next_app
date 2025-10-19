@@ -1,5 +1,6 @@
+'use client'
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 import { userCart, universalCustomerId } from "@/api/apiLib";
 import Link from "next/link";
@@ -8,23 +9,62 @@ import RemoveProductBTN from "../../components/buttons/RemoveProductBTN";
 import ChangeQuantity from "../buttons/ChangeQuantity";
 import BuyCartBTN from "@/app/components/buttons/BuyCartBTN";
 import { CartInterface } from "@/app/types/modelInter/cartInterface";
+import { cartCustomContext, signinCustomContext } from "@/app/context/Context";
+import { useRouter } from "next/navigation";
 
-export default async function CartInfo() {
+const CartInfo: React.FC = () => {
 
     const uniCustId: string = universalCustomerId;
-    const cart: CartInterface = await userCart(uniCustId);
+    const [cart, setCart] = useState<CartInterface>({});
+    const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
+    const {cartUpdate} = cartCustomContext();
+    const { signinInfo } = signinCustomContext();
+    const router = useRouter();
+
+
+    useEffect(() => {
+        const fetchItems = async () => {
+            try {
+
+                if (signinInfo === null || signinInfo === undefined) {
+
+                    router.push("/customer/login")
+                } else {
+
+                    const cart: CartInterface = await userCart(uniCustId);
+
+                    setCart(cart);
+                
+                }
+
+            } catch (err: any) {
+                setError(err.message);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchItems();
+    }, [cartUpdate]);
 
     let total: number = 0;
     let items: ProductInterface[] = [];
+
+    function roundToDecimalPlace(num: number, decimalPlaces: number): number {
+        const factor = Math.pow(10, decimalPlaces);
+        return Math.round(num * factor) / factor;
+    }
 
     if (cart.cartItems) {
         items = cart.cartItems;
         items?.forEach((item) => {
             total += item.product.productPrice;
         })
+        total = roundToDecimalPlace(total, 2)
     }
 
-
+    if (loading) return <p>Loading items...</p>;
+    if (error) return <p>Error: {error}</p>;
     
     return (
         <div className="w-full p-4">
@@ -55,7 +95,7 @@ export default async function CartInfo() {
 
                                     <RemoveProductBTN productId={item.product.id}/>
 
-                                    <ChangeQuantity productId={item.product.id}/>
+                                    {/* <ChangeQuantity productId={item.product.id}/> */}
 
                                 </div>
                             </div>
@@ -69,3 +109,5 @@ export default async function CartInfo() {
         </div>
     )
 }
+
+export default CartInfo;

@@ -1,15 +1,18 @@
 import { jwtVerify, SignJWT } from "jose";
-import { cookies } from "next/headers";
+// import { cookies } from "next/headers";
+// import * as crypto from 'crypto';
 
-const secretKey = "Secret"; // make env
-const key = new TextEncoder().encode(secretKey);
+
+const SECRET_KEY = "Secret"; // make env
+// const SECRET_KEY = process.env.ENCRYPTION_KEY as string;
+const key = new TextEncoder().encode(SECRET_KEY);
 const algorithStr: string = 'HS256';
 
 export async function encryptCookie(payload: any) {
     return await new SignJWT(payload)
     .setProtectedHeader({ alg: algorithStr})
     .setIssuedAt()
-    .setExpirationTime('10 seconds from now')
+    .setExpirationTime('30 minutes from now')
     .sign(key);
 }
 
@@ -18,15 +21,17 @@ export async function decryptCookie(input: string) {
     return payload;
 }
 
-export async function setAuthCookies(formData: FormData) {
+// const algorithm = 'aes-256-cbc';
 
-    const user = {
-        // id: formData.get('id'),
-        id: "2",
-        // username: formData.get('username')
-    };
-    const expires: Date = new Date(Date.now() + 10 * 1000);
-    const session = {user, expires};
+// export function encryptPWD(text: string): { iv: string, encryptedData: string } {
+//     const iv = crypto.randomBytes(16); // Generate a new IV for each encryption
+//     const cipher = crypto.createCipheriv(algorithm, Buffer.from(secretKey, 'hex'), iv);
+//     let encrypted = cipher.update(text, 'utf-8', 'hex');
+//     encrypted += cipher.final('hex');
+//     return { iv: iv.toString('hex'), encryptedData: encrypted };
+// }
 
-    (await cookies()).set('session', session, {expires, httpOnly: true})
-}
+//   export function encryptPassword(password: string): string {
+//     const encrypted = crypto.AES.encrypt(password, SECRET_KEY).toString();
+//     return encrypted;
+//   }

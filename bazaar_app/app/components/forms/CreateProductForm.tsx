@@ -5,12 +5,14 @@ import React, { FormEvent, useEffect, useState } from "react"
 import { getPortfolioById, universalCustomerId, userInfo } from "@/api/apiLib";
 import { CustomersInterface } from "@/app/types/modelInter/customerInterface";
 import { ProductInterface } from "@/app/types/modelInter/productInterface";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { PortfolioInterface } from "@/app/types/modelInter/PortfolioInterface";
 
 const CreateProductForm: React.FC = () => {
 
     const customerId: string = universalCustomerId;
+
+    const router = useRouter();
 
     const searchParams = useSearchParams();
     const id = searchParams.get('id');
@@ -44,6 +46,13 @@ const CreateProductForm: React.FC = () => {
                     }))
                 }
 
+                setProduct((prod) => ({
+                    ...prod,
+                    productURL: '/SingleCamera.jpg',
+                    productRating: 4.2,
+                    productPrice: 1.2
+                }))
+
                 } catch (err: any) {
                 console.log(err.message);
             }
@@ -71,6 +80,8 @@ const CreateProductForm: React.FC = () => {
                 const data = await response.json();
                 console.log('API Response:', data);
                 alert('Success, ' + data.username);
+
+                router.push("/customer/vendor")
             } catch (error) {
                 console.error('Error submitting form:', error);
             }
@@ -85,7 +96,7 @@ const CreateProductForm: React.FC = () => {
             
             <h1 className="my-4 font-bold">Create Product</h1>
 
-            <div>{product.portfolio?.portfolioName}</div>
+            <div className="mb-2">{product.portfolio?.portfolioName}</div>
             
             <form onSubmit={createAccount} className="grid gap-4" >
                 
@@ -100,7 +111,7 @@ const CreateProductForm: React.FC = () => {
                 <textarea 
                     id="description"
                     name="description"
-                    value={product.description || 'A bag full of string and carrots which you can use to fascinate the small folk of your village.'}
+                    value={product.description || ''}
                     rows={4} 
                     cols={40}
                     onChange={handleChangeTextArea} 
@@ -109,7 +120,7 @@ const CreateProductForm: React.FC = () => {
                 <input 
                     id="productPrice"
                     name="productPrice"
-                    value={product.productPrice || 0}
+                    value={product.productPrice}
                     onChange={handleChange}
                     type="text" 
                     placeholder="Product price"/>
@@ -118,7 +129,7 @@ const CreateProductForm: React.FC = () => {
                 <input  
                     id="productURL"
                     name="productURL"
-                    value={product.productURL || 'https://picsum.photos/id/1/200'}
+                    value={product.productURL || '/SingleCamera.jpg'}
                     onChange={handleChange}
                     type="text" 
                     placeholder="url"/>
