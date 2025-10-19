@@ -30,7 +30,7 @@ const ProductCard: React.FC<ProductInterface> = ({
                 <div className="flex justify-between align-middle pb-1">
                     <h2 className="text-md font-semibold pl-1 ml-1 ">{productName}</h2>
                     <p className="text-md font-semibold pr-1 text-green-800">${productPrice}</p>
-                    <AddToCartSml data={id} />
+                    <AddToCartSml data={String(id)} />
                 </div>
             </div>
         </Link>
