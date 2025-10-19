@@ -1,11 +1,11 @@
 "use client"
 
-import { endSession } from "@/app/customer/login/page";
 import DefaultBTN from "./DefaultBTN";
 import React from "react";
 import { setUniversalCustomerId } from "@/api/apiLib";
 import { useRouter } from "next/navigation";
 import { signinCustomContext } from "@/app/context/Context";
+import { endSession } from "@/app/api/ExportFunctions";
 
 const LogoutBTN: React.FC = () => {
 
