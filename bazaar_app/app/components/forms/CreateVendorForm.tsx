@@ -16,10 +16,10 @@ const CreateVendorForm: React.FC = () => {
     const standInVendor: VendorInterface = {
         id: -1,
         customer: {},
-        shopName: "name",
-        description: "string",
-        email: "string",
-        phone: "string",
+        shopName: "",
+        description: "",
+        email: "",
+        phone: "",
         avatarURL: "/SingleCamera.jpg",
         published: false,
         created: new Date(),
@@ -53,7 +53,7 @@ const CreateVendorForm: React.FC = () => {
 
     const createAccount = async (event: FormEvent<HTMLFormElement>) => {
         
-        if (vendor.customer != null) {
+        if (vendor.customer != null || vendor.id != -1) {
 
             event.preventDefault();
             try {

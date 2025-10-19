@@ -13,7 +13,20 @@ const CreateVendorForm: React.FC = () => {
 
     const router = useRouter();
 
-    const [vendor, setVendor] = useState<VendorInterface>({})
+    const standInVendor: VendorInterface = {
+            id: -1,
+            customer: {},
+            shopName: "",
+            description: "",
+            email: "",
+            phone: "",
+            avatarURL: "/SingleCamera.jpg",
+            published: false,
+            created: new Date(),
+            modified: new Date()
+        }
+
+    const [vendor, setVendor] = useState<VendorInterface>(standInVendor)
 
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -24,9 +37,9 @@ const CreateVendorForm: React.FC = () => {
         const fetchItems = async () => {
             try {
 
-                const vendorO: VendorInterface | undefined = await vendorOb();
+                const vendorO: VendorInterface | null = await vendorOb();
 
-                if (vendorO !== undefined) {
+                if (vendorO !== null) {
                     setVendor(vendorO)
                 }
 
@@ -39,7 +52,7 @@ const CreateVendorForm: React.FC = () => {
 
     const editAccount = async (event: FormEvent<HTMLFormElement>) => {
         
-        if (vendor.customer != null) {
+        if (vendor.customer != null || vendor.id != -1) {
 
             event.preventDefault();
             try {

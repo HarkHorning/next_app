@@ -10,7 +10,7 @@ export default async function UserInfo() {
 
     let uniCustId: string = universalCustomerId;
     const sessId = await getCookieId();
-    if (sessId !== null) {
+    if (sessId !== null || sessId == undefined) {
         uniCustId = String(sessId)
     }
     const customer: CustomersInterface = await userInfo(uniCustId);
