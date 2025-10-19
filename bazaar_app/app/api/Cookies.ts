@@ -3,6 +3,7 @@
 import { cookies } from "next/headers";
 import { decryptCookie, encryptCookie } from "./Encryption";
 import { NextRequest, NextResponse } from "next/server";
+import { JWTPayload } from "jose";
 
 
 export async function setAuthCookies(id: number, username: string, password: string) {
@@ -25,9 +26,12 @@ export async function setAuthCookies(id: number, username: string, password: str
 }
 
 export async function getSession() {
+
     const session = (await cookies()).get("session")?.value;
     if (!session) return null;
-    return await decryptCookie(session);
+    const wholeCookie: JWTPayload = await decryptCookie(session)
+    const user = wholeCookie.user;
+    return user;
 }
 
 export async function updateSession(request: NextRequest) {
