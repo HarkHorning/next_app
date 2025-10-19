@@ -7,7 +7,8 @@ import Link from "next/link";
 import { CustomersInterface } from "../../types/modelInter/customerInterface";
 import { cartCustomContext, signinCustomContext } from "@/app/context/Context";
 import { useEffect, useState } from "react";
-import { getCookie, getCookieId, getCookieId2 } from "@/app/customer/login/page";
+import { getCookieId } from "@/app/api/ExportFunctions";
+
 
 const UserBTN: React.FC = () => {
 
@@ -23,6 +24,7 @@ const UserBTN: React.FC = () => {
             try {
                 // const session = await formAction();
                 const sessionId = await getCookieId();
+                console.log(sessionId, " TESTININGINGIN")
                 if (!Number.isNaN(Number(signinInfo))) {
                     id = String(signinInfo)
                 }

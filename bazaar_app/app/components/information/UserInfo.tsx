@@ -3,7 +3,7 @@ import React from "react";
 import CustomerNav from "../navigation/CustomerNav";
 import { universalCustomerId, userInfo } from "@/api/apiLib";
 import { CustomersInterface } from "@/app/types/modelInter/customerInterface";
-import { getCookieId } from "@/app/customer/login/page";
+import { getCookieId } from "@/app/api/ExportFunctions";
 
 
 export default async function UserInfo() {

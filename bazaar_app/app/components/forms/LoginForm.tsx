@@ -1,8 +1,8 @@
 'use client'
 
 import { getSession, setAuthCookies } from "@/app/api/Cookies"
+import { setCookie } from "@/app/api/ExportFunctions"
 import { cartCustomContext, signinCustomContext } from "@/app/context/Context"
-import { setCookie } from "@/app/customer/login/page"
 import { passFunctionInter } from "@/app/types/functionalInter/ServerFunctionInterface"
 import { redirect, useRouter } from "next/navigation"
 import React, { FormEvent, useActionState, useEffect, useState } from "react"
@@ -61,7 +61,7 @@ const LoginForm: React.FC = () => {
                 if (data !== "Username or password is empty" 
                     && data !== "No match found for username or password") {
 
-                    console.log('API Response:', "Successful signin");
+                    console.log('API Response:', "Successful signin", data);
 
                     setSigninInfo(Number(data))
 
