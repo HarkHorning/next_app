@@ -29,7 +29,7 @@ const UserBTN: React.FC = () => {
                     id = String(signinInfo)
                 }
                 if (sessionId !== null) {
-                    setSigninInfo(sessionId);
+                    setSigninInfo(Number(sessionId));
                     setUniversalCustomerId(String(sessionId))
                 }
                 // console.log( cook?.user.id, "TE")
