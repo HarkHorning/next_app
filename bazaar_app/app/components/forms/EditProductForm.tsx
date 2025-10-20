@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { FormEvent, useEffect, useState } from "react"
@@ -11,7 +10,7 @@ import { PortfolioInterface } from "@/app/types/modelInter/PortfolioInterface";
 const EditProductForm: React.FC = () => {
 
     const searchParams = useSearchParams();
-    const id = searchParams.get('id');
+    const pId = searchParams.get('id');
 
     const productTemp: ProductInterface = {
             productName: "",
@@ -37,7 +36,7 @@ const EditProductForm: React.FC = () => {
         const fetchItems = async () => {
 
             try {
-                const response: ProductInterface | undefined = await getProduct(id);
+                const response: ProductInterface | undefined = await getProduct(`${pId}`);
 
                 if (response !== undefined) {
                     setProduct(response);
