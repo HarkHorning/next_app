@@ -9,8 +9,12 @@ const ReportInfo: React.FC = () => {
     // const { innerWidth : scrWidth } = window;
     const cols = 5;
 
+    const tempProduct: ProductInterface = {
+        productPrice: 1
+    }
+
     const [displayQuantity, setDisplayQuantity] = useState<number>(5 * 2 - 1);
-    const [products, setProducts] = useState<ProductInterface[]>({})
+    const [products, setProducts] = useState<ProductInterface[]>([tempProduct])
     const [loading, setLoading] = useState<boolean>(true);
     const [selectedValue, setSelectedValue] = useState<string>('');
     const [error, setError] = useState<string | null>(null);
