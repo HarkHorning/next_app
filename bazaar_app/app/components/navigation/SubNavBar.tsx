@@ -1,4 +1,6 @@
-import { CatagoryInterface } from "../types/catagoryInterface"
+// import { CatagoryInterface } from "../types/catagoryInterface"
+
+import { CatagoryInterface } from "@/app/types/modelInter/catagoryInterface"
 
 
 export default async function SubNavBar() {
