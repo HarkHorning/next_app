@@ -85,7 +85,7 @@ const ProductInfo: React.FC = () => {
 
                         <p className="py-2">${product?.productPrice}</p>
 
-                        <AddToCart data={product?.id}/>
+                        <AddToCart data={String(product?.id)}/>
 
                         {/* <button className="rounded-md px-2 py-0.5 bg-green-700 hover:bg-green-800 text-white font-semibold">Buy now</button> */}
 
