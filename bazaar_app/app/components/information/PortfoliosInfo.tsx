@@ -133,7 +133,7 @@ const PortfolioInfo: React.FC<passVendor> = ({vendor}) => {
                                 {portfolio.portfolioName}
                             </Link>
 
-                            <DefaultBTN clickedFun={() => deletePortfolio(portfolio.id)} btnText="Delete" style="bg-red-500 text-white hover:text-yellow-200" />
+                            <DefaultBTN clickedFun={() => deletePortfolio(Number(portfolio.id))} btnText="Delete" style="bg-red-500 text-white hover:text-yellow-200" />
                         </div>
                     )) 
                 }
