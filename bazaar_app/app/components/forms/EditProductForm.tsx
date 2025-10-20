@@ -79,7 +79,7 @@ const EditProductForm: React.FC = () => {
 
     return (
 
-        <Suspense fallback={<p>Loading page...</p>}>
+        // <Suspense fallback={<p>Loading page...</p>}>
             <div className="w-max m-8 p-8 border rounded-md border-gray-100 bg-[var(--background_highlight)] shadow-sm">
                 
                 <h1 className="my-4 font-bold">Create Product</h1>
@@ -129,7 +129,7 @@ const EditProductForm: React.FC = () => {
                 </form>
             
             </div>
-        </Suspense>
+        // </Suspense>
     )
 }
 
