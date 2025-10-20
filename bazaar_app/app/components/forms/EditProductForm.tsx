@@ -1,6 +1,6 @@
 "use client"
 
-import React, { FormEvent, useEffect, useState } from "react"
+import React, { FormEvent, Suspense, useEffect, useState } from "react"
 import { getPortfolioById, getProduct, universalCustomerId, userInfo } from "@/api/apiLib";
 import { CustomersInterface } from "@/app/types/modelInter/customerInterface";
 import { ProductInterface } from "@/app/types/modelInter/productInterface";
@@ -79,56 +79,57 @@ const EditProductForm: React.FC = () => {
 
     return (
 
-        <div className="w-max m-8 p-8 border rounded-md border-gray-100 bg-[var(--background_highlight)] shadow-sm">
+        <Suspense fallback={<p>Loading page...</p>}>
+            <div className="w-max m-8 p-8 border rounded-md border-gray-100 bg-[var(--background_highlight)] shadow-sm">
+                
+                <h1 className="my-4 font-bold">Create Product</h1>
+
+                <div>{product.portfolio?.portfolioName}</div>
+                
+                <form onSubmit={editProduct} className="grid gap-4" >
+                    
+                    <input 
+                        id="productName"
+                        name="productName"
+                        value={product.productName || ''}
+                        onChange={handleChange}
+                        type="text" 
+                        placeholder="Product name"/>
+                    
+                    <textarea 
+                        id="description"
+                        name="description"
+                        value={product.description || 'A bag full of string and carrots which you can use to fascinate the small folk of your village.'}
+                        rows={4} 
+                        cols={40}
+                        onChange={handleChangeTextArea} 
+                        placeholder="Description"/>
+                    
+                    <input 
+                        id="productPrice"
+                        name="productPrice"
+                        value={product.productPrice || 0}
+                        onChange={handleChange}
+                        type="text" 
+                        placeholder="Product price"/>
+
+                    
+                    <input  
+                        id="productURL"
+                        name="productURL"
+                        value={product.productURL || 'https://picsum.photos/id/1/200'}
+                        onChange={handleChange}
+                        type="text" 
+                        placeholder="url"/>
+                    
+                    <button 
+                        type="submit" 
+                        className="w-full border rounded-full py-0.5 my-1">Create</button>
+
+                </form>
             
-            <h1 className="my-4 font-bold">Create Product</h1>
-
-            <div>{product.portfolio?.portfolioName}</div>
-            
-            <form onSubmit={editProduct} className="grid gap-4" >
-                
-                <input 
-                    id="productName"
-                    name="productName"
-                    value={product.productName || ''}
-                    onChange={handleChange}
-                    type="text" 
-                    placeholder="Product name"/>
-                
-                <textarea 
-                    id="description"
-                    name="description"
-                    value={product.description || 'A bag full of string and carrots which you can use to fascinate the small folk of your village.'}
-                    rows={4} 
-                    cols={40}
-                    onChange={handleChangeTextArea} 
-                    placeholder="Description"/>
-                
-                <input 
-                    id="productPrice"
-                    name="productPrice"
-                    value={product.productPrice || 0}
-                    onChange={handleChange}
-                    type="text" 
-                    placeholder="Product price"/>
-
-                
-                <input  
-                    id="productURL"
-                    name="productURL"
-                    value={product.productURL || 'https://picsum.photos/id/1/200'}
-                    onChange={handleChange}
-                    type="text" 
-                    placeholder="url"/>
-                
-                <button 
-                    type="submit" 
-                    className="w-full border rounded-full py-0.5 my-1">Create</button>
-
-            </form>
-        
-        </div>
-
+            </div>
+        </Suspense>
     )
 }
 
