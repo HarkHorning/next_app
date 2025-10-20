@@ -3,7 +3,7 @@ import { PortfolioInterface } from "./PortfolioInterface"
 export interface ProductInterface {
     id?: number,
     productName?: string,
-    productPrice?: number,
+    productPrice: number,
     description?: string,
     productRating?: number,
     productURL?: string
