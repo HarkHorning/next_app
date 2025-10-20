@@ -1,3 +1,4 @@
+import { OrderedCartItemInterface } from "./orderedCartItemInterface";
 import { ProductInterface } from "./productInterface";
 
 export interface OrderedCartInterface {
@@ -5,6 +6,6 @@ export interface OrderedCartInterface {
     orderTrackingNumber?: string,
     status?: string,
     customer?: string,
-    orderedCartItems?: ProductInterface[],
+    orderedCartItems?: OrderedCartItemInterface[],
     catagory?: string,
 }
