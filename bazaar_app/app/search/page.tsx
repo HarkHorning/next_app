@@ -1,11 +1,13 @@
 import Footer from "../components/header_footer/Footer";
 import NavBar from "../components/navigation/NavBar";
 import SearchInfo from "../components/information/SearchInfo";
+import { Suspense } from "react";
 
 
 export default async function Search() {
 
     return (
+        <Suspense fallback={<div>Loading search results...</div>}>
         <div className="font-sans flex flex-col items-center justify-between min-h-screen p-4 sm:p-6">
 
             <NavBar />
@@ -19,5 +21,6 @@ export default async function Search() {
             <Footer />
 
         </div>
+        </Suspense>
     )
 }
