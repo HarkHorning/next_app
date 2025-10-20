@@ -1,7 +1,7 @@
 import { CustomersInterface } from "./customerInterface"
 
 export interface VendorInterface {
-    id: number
+    id?: number
     customer: CustomersInterface
     shopName?: string
     description?: string

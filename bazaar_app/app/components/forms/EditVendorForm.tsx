@@ -14,7 +14,6 @@ const CreateVendorForm: React.FC = () => {
     const router = useRouter();
 
     const standInVendor: VendorInterface = {
-            id: -1,
             customer: {},
             shopName: "",
             description: "",
@@ -22,8 +21,6 @@ const CreateVendorForm: React.FC = () => {
             phone: "",
             avatarURL: "/SingleCamera.jpg",
             published: false,
-            created: new Date(),
-            modified: new Date()
         }
 
     const [vendor, setVendor] = useState<VendorInterface>(standInVendor)

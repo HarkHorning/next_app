@@ -13,7 +13,15 @@ const EditProductForm: React.FC = () => {
     const searchParams = useSearchParams();
     const id = searchParams.get('id');
 
-    const [product, setProduct] = useState<ProductInterface>({})
+    const productTemp: ProductInterface = {
+            productName: "",
+            productPrice: 1,
+            description: "",
+            productRating: 4,
+            productURL: "/SingleCamera.jpg",
+        }
+
+    const [product, setProduct] = useState<ProductInterface>(productTemp)
 
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
