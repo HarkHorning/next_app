@@ -11,6 +11,7 @@ import BuyCartBTN from "@/app/components/buttons/BuyCartBTN";
 import { CartInterface } from "@/app/types/modelInter/cartInterface";
 import { cartCustomContext, signinCustomContext } from "@/app/context/Context";
 import { useRouter } from "next/navigation";
+import { CartItemInterface } from "@/app/types/modelInter/cartItemInterface";
 
 const CartInfo: React.FC = () => {
 
@@ -27,7 +28,7 @@ const CartInfo: React.FC = () => {
         const fetchItems = async () => {
             try {
 
-                console.log(signinInfo, " alkdsjf;alsflsaf;kjsa")
+                console.log(signinInfo, "")
                 
                 if (signinInfo === null || signinInfo === undefined || signinInfo === -1 || signinInfo === 2 || uniCustId == "2") {
 
@@ -50,7 +51,7 @@ const CartInfo: React.FC = () => {
     }, [cartUpdate]);
 
     let total: number = 0;
-    let items: ProductInterface[] = [];
+    let items: CartItemInterface[] = [];
 
     function roundToDecimalPlace(num: number, decimalPlaces: number): number {
         const factor = Math.pow(10, decimalPlaces);
@@ -58,9 +59,11 @@ const CartInfo: React.FC = () => {
     }
 
     if (cart.cartItems) {
+        console.log(cart.cartItems)
         items = cart.cartItems;
         items?.forEach((item) => {
-            total += item.product.productPrice;
+            console.log(item.product)
+            total += item?.product?.productPrice;
         })
         total = roundToDecimalPlace(total, 2)
     }
@@ -95,7 +98,7 @@ const CartInfo: React.FC = () => {
 
                                 <div className="flex items-center gap-2">
 
-                                    <RemoveProductBTN productId={item.product.id}/>
+                                    <RemoveProductBTN productId={String(item.product.id)}/>
 
                                     {/* <ChangeQuantity productId={item.product.id}/> */}
 
