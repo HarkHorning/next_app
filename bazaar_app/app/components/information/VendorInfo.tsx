@@ -1,6 +1,6 @@
 "use client"
 
-import { universalCustomerId, vendorOb } from "@/api/apiLib";
+import { baseURL, universalCustomerId, vendorOb } from "@/api/apiLib";
 import CustomerNav from "../navigation/CustomerNav";
 import { VendorInterface } from "@/app/types/modelInter/vendorInterface";
 import { useState, useEffect } from "react";
@@ -15,6 +15,7 @@ const VendorInfo: React.FC = () => {
 
     const uniCustId: string = universalCustomerId;
     let published: string = "false";
+    const url: string = baseURL;
     
     const router = useRouter();
 
@@ -27,7 +28,7 @@ const VendorInfo: React.FC = () => {
     useEffect(() => {
         const fetchItems = async () => {
             try {
-                const res = await fetch(`http://localhost:8080/api/vendor/getvendor?id=${uniCustId}`);
+                const res = await fetch(`${url}/vendor/getvendor?id=${uniCustId}`);
                 const data: VendorInterface = await res.json();
 
                 // const data: VendorInterface | undefined = await vendorOb;

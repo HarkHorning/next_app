@@ -2,7 +2,7 @@
 "use client"
 
 import React, { FormEvent, useEffect, useState } from "react"
-import { getPortfolioById, universalCustomerId, userInfo } from "@/api/apiLib";
+import { baseURL, getPortfolioById, universalCustomerId, userInfo } from "@/api/apiLib";
 import { CustomersInterface } from "@/app/types/modelInter/customerInterface";
 import { ProductInterface } from "@/app/types/modelInter/productInterface";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -13,7 +13,7 @@ const CreateProductForm: React.FC = () => {
     const customerId: string = universalCustomerId;
 
     const router = useRouter();
-
+    const url: string = baseURL;
     const searchParams = useSearchParams();
     const id = searchParams.get('id');
     const itemName = searchParams.get('itemName');
@@ -77,7 +77,7 @@ const CreateProductForm: React.FC = () => {
             try {
 
                 console.log(product)
-                const response = await fetch(`http://localhost:8080/api/portfolio/addproducttoportfolio`, {
+                const response = await fetch(`${url}/portfolio/addproducttoportfolio`, {
                     method: 'POST',
                     headers: {
                     'Content-Type': 'application/json',

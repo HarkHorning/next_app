@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 
 
 // import { CartInterface } from "../types/modelInter/cartInterface";
-import { universalCustomerId, userCart, userInfo } from "@/api/apiLib";
+import { baseURL, universalCustomerId, userCart, userInfo } from "@/api/apiLib";
 import addToCart from "../buttons/AddToCart";
 import { ProductInterface } from "@/app/types/modelInter/productInterface";
 import AddToCart from "../buttons/AddToCart";
@@ -21,13 +21,14 @@ const ProductInfo: React.FC = () => {
     const [product, setProduct] = useState<ProductInterface>();
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
+    const url: string = baseURL;
     
     
     useEffect(() => {
         const fetchItems = async () => {
           try {
 
-              const response = await fetch(`http://localhost:8080/api/product/getbyid?id=${id}`);
+              const response = await fetch(`${url}/product/getbyid?id=${id}`);
 
               if (!response.ok) {
                   throw new Error(`HTTP error! status: ${response.status}`);

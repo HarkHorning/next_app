@@ -1,7 +1,7 @@
 "use client"
 
 
-import { universalCustomerId } from "@/api/apiLib";
+import { baseURL, universalCustomerId } from "@/api/apiLib";
 import { cartCustomContext, signinCustomContext } from "@/app/context/Context";
 // import { CartInterface } from "@/app/types/cartInterface";
 import Link from "next/link";
@@ -11,6 +11,7 @@ import { useEffect, useState } from "react";
 const CartBTN: React.FC = () => {
 
     const uniCustId: string = universalCustomerId;
+    const url: string = baseURL;
 
     const [cartNum, setCartNum] = useState<number>(0);
     
@@ -24,7 +25,7 @@ const CartBTN: React.FC = () => {
         const fetchItems = async () => {
             try {
 
-                const res = await fetch(`http://localhost:8080/api/cart/cartsizebyid?id=${uniCustId}`);
+                const res = await fetch(`${url}/cart/cartsizebyid?id=${uniCustId}`);
                 
                 const data: string = await res.text()
                 

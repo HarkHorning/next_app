@@ -3,6 +3,7 @@
 import { ProductInterface } from "@/app/types/modelInter/productInterface";
 import { FormEvent, useEffect, useState } from "react";
 import ReportListing from "../display/ReportListing";
+import { baseURL } from "@/api/apiLib";
 
 const ReportInfo: React.FC = () => {
 
@@ -20,10 +21,12 @@ const ReportInfo: React.FC = () => {
     const [error, setError] = useState<string | null>(null);
     const [title, setTitle] = useState<string>("General Report")
 
+    const url: string = baseURL;
+
     useEffect(() => {
         const fetchItems = async () => {
             try {
-                const response = await fetch(`http://localhost:8080/api/vendor/salesreport?vendorid=1`);
+                const response = await fetch(`${url}/vendor/salesreport?vendorid=1`);
                 
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);

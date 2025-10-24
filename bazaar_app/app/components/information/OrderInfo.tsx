@@ -1,6 +1,6 @@
 'use client'
 
-import { universalCustomerId } from "@/api/apiLib";
+import { baseURL, universalCustomerId } from "@/api/apiLib";
 import { signinCustomContext } from "@/app/context/Context";
 import { OrderedCartInterface } from "@/app/types/modelInter/orderedCartInterface";
 import { ProductInterface } from "@/app/types/modelInter/productInterface";
@@ -12,6 +12,7 @@ import { useState, useEffect } from "react";
 const OrderInfo: React.FC = () => {
 
     const id: string = universalCustomerId;
+    const url: string = baseURL;
 
     const [order, setOrder] = useState<OrderedCartInterface[]>();
     const [loading, setLoading] = useState<boolean>(true);
@@ -28,7 +29,7 @@ const OrderInfo: React.FC = () => {
                     router.push("/customer/login")
                 } else {
 
-                    const response = await fetch(`http://localhost:8080/api/ordered/cart?id=${id}`);
+                    const response = await fetch(`${url}/ordered/cart?id=${id}`);
 
                     if (!response.ok) {
                         throw new Error(`HTTP error! status: ${response.status}`);

@@ -1,6 +1,6 @@
 "use client"
 
-import { universalCustomerId } from "@/api/apiLib";
+import { baseURL, universalCustomerId } from "@/api/apiLib";
 import { cartCustomContext, signinCustomContext } from "@/app/context/Context";
 import { useRouter } from "next/navigation";
 
@@ -15,6 +15,7 @@ const addToCart: React.FC<prodId> = ({ data }) => {
     const { setCartUpdate } = cartCustomContext();
     const {signinInfo} = signinCustomContext();
     const router = useRouter();
+    const url: string = baseURL;
 
 
     async function add() {
@@ -30,7 +31,7 @@ const addToCart: React.FC<prodId> = ({ data }) => {
                 router.push("/customer/login")
             } else {
             
-                const response = await fetch(`http://localhost:8080/api/cart/additem?ca_id=${String(signinInfo)}&pr_id=${productId}`, {
+                const response = await fetch(`${url}/cart/additem?ca_id=${String(signinInfo)}&pr_id=${productId}`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
