@@ -10,7 +10,9 @@ import { PortfolioInterface } from "@/app/types/modelInter/PortfolioInterface";
 import { ProductInterface } from "@/app/types/modelInter/productInterface";
 import { VendorInterface } from "@/app/types/modelInter/vendorInterface";
 
-let localhostURL: string = "https://bazaar-load-1083711759.us-east-2.elb.amazonaws.com/api";
+// let localhostURL: string = "https://bazaar-load-1083711759.us-east-2.elb.amazonaws.com/api";
+let localhostURL: string = "http://bazaar-load-1083711759.us-east-2.elb.amazonaws.com/api";
+
 // localhostURL = "";
 
 // if (typeof window !== 'undefined') {
