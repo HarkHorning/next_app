@@ -4,6 +4,7 @@
 import React, { FormEvent, useState } from "react"
 import { CustomersInterface } from "@/app/types/modelInter/customerInterface";
 import { useRouter } from "next/navigation";
+import { baseURL } from "@/api/apiLib";
 // import { encryptPWD } from "@/app/api/Encryption";
 
 const SignupForm: React.FC = () => {
@@ -13,6 +14,7 @@ const SignupForm: React.FC = () => {
     const [customer, setCustomer] = useState<CustomersInterface>({})
 
     const [password, setPassword] = useState("")
+    const url: string = baseURL;
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setCustomer({ ...customer, [e.target.name]: e.target.value });
@@ -30,7 +32,7 @@ const SignupForm: React.FC = () => {
                 // const encryptedPWD = encryptPWD(pwd)
 
 
-                const response = await fetch(`http://localhost:8080/api/customer/signup?pwd=${password}`, {
+                const response = await fetch(`${url}/customer/signup?pwd=${password}`, {
                     method: 'POST',
                     headers: {
                     'Content-Type': 'application/json',

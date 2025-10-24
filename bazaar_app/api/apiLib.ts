@@ -10,7 +10,14 @@ import { PortfolioInterface } from "@/app/types/modelInter/PortfolioInterface";
 import { ProductInterface } from "@/app/types/modelInter/productInterface";
 import { VendorInterface } from "@/app/types/modelInter/vendorInterface";
 
-export const baseURL: string = "http://localhost:8080/api";
+let localhostURL: string = "http://bazaar-load-1083711759.us-east-2.elb.amazonaws.com/api/";
+// localhostURL = "";
+
+// if (typeof window !== 'undefined') {
+//     localhostURL = `${window.location.protocol}//${window.location.host}/api`;
+// }
+
+export const baseURL: string = localhostURL;
 
 // const {signinInfo} = signinCustomContext();
 

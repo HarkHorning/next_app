@@ -1,7 +1,7 @@
 "use client"
 
 import React, { FormEvent, Suspense, useEffect, useState } from "react"
-import { getPortfolioById, getProduct, universalCustomerId, userInfo } from "@/api/apiLib";
+import { baseURL, getPortfolioById, getProduct, universalCustomerId, userInfo } from "@/api/apiLib";
 import { CustomersInterface } from "@/app/types/modelInter/customerInterface";
 import { ProductInterface } from "@/app/types/modelInter/productInterface";
 import { useSearchParams } from "next/navigation";
@@ -11,6 +11,7 @@ const EditProductForm: React.FC = () => {
 
     const searchParams = useSearchParams();
     const pId = searchParams.get('id');
+    const url: string = baseURL;
 
     const productTemp: ProductInterface = {
             productName: "",
@@ -58,7 +59,7 @@ const EditProductForm: React.FC = () => {
             try {
 
                 console.log(product)
-                const response = await fetch(`http://localhost:8080/api/product/editproduct`, {
+                const response = await fetch(`${url}/product/editproduct`, {
                     method: 'POST',
                     headers: {
                     'Content-Type': 'application/json',

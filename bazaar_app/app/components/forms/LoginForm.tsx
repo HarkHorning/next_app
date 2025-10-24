@@ -1,5 +1,6 @@
 'use client'
 
+import { baseURL } from "@/api/apiLib"
 import { getSession, setAuthCookies } from "@/app/api/Cookies"
 import { setCookie } from "@/app/api/ExportFunctions"
 import { cartCustomContext, signinCustomContext } from "@/app/context/Context"
@@ -10,6 +11,7 @@ import React, { FormEvent, useActionState, useEffect, useState } from "react"
 const LoginForm: React.FC = () => {
 
     const router = useRouter();
+    const url: string = baseURL;
 
     const {signinInfo, setSigninInfo} = signinCustomContext();
     const {setCartUpdate} = cartCustomContext();
@@ -49,7 +51,7 @@ const LoginForm: React.FC = () => {
         if (username != null && password != null) {
 
             try {
-                const response = await fetch(`http://localhost:8080/api/customer/signin?pwd=${password}&username=${username}`, {
+                const response = await fetch(`${url}/customer/signin?pwd=${password}&username=${username}`, {
                     method: 'POST',
                     headers: {
                     'Content-Type': 'application/json',

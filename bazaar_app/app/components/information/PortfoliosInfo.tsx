@@ -24,12 +24,14 @@ const PortfolioInfo: React.FC<passVendor> = ({vendor}) => {
     
 
     useEffect(() => {
+
+        const url: string = baseURL;
     
         const fetchItems = async () => {
     
             try {
     
-                const response = await fetch(`http://localhost:8080/api/portfolio/getportfolios?id=${vendorOb.id}`);
+                const response = await fetch(`${url}/portfolio/getportfolios?id=${vendorOb.id}`);
     
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);

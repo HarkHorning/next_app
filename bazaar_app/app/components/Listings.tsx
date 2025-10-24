@@ -8,6 +8,7 @@ import { ListingsInterface } from "../types/modelInter/listingsInterface";
 import Link from "next/link";
 import ProductCard from "./display/ProductCard";
 import ItemsFilter from "./miniComponents/ItemsFilter";
+import { baseURL } from "@/api/apiLib";
 
 
 const Listings: React.FC = () => {
@@ -24,6 +25,8 @@ const Listings: React.FC = () => {
         productURL: "/SingleCamera.jpg"
     }
 
+    const url: string = baseURL;
+
     const [displayQuantity, setDisplayQuantity] = useState<number>(5 * 2 - 1);
     const [listings, setListings] = useState<ListingsInterface[]>([listingBlank])
     const [loading, setLoading] = useState<boolean>(true);
@@ -32,7 +35,7 @@ const Listings: React.FC = () => {
     useEffect(() => {
         const fetchItems = async () => {
             try {
-                const response = await fetch(`http://localhost:8080/api/product/getproductsbyquantity?quantity=${displayQuantity}`);
+                const response = await fetch(`${url}/product/getproductsbyquantity?quantity=${displayQuantity}`);
                 
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);

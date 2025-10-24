@@ -3,7 +3,7 @@
 
 import React, { FormEvent, useEffect, useState } from "react"
 import { VendorInterface } from "@/app/types/modelInter/vendorInterface";
-import { universalCustomerId, userInfo, vendorOb } from "@/api/apiLib";
+import { baseURL, universalCustomerId, userInfo, vendorOb } from "@/api/apiLib";
 import { CustomersInterface } from "@/app/types/modelInter/customerInterface";
 import { useRouter } from "next/navigation";
 
@@ -12,6 +12,7 @@ const CreateVendorForm: React.FC = () => {
     const customerId: string = universalCustomerId;
 
     const router = useRouter();
+    const url: string = baseURL;
 
     const standInVendor: VendorInterface = {
             customer: {},
@@ -53,7 +54,7 @@ const CreateVendorForm: React.FC = () => {
 
             event.preventDefault();
             try {
-                const response = await fetch(`http://localhost:8080/api/vendor/editvendor`, {
+                const response = await fetch(`${url}/vendor/editvendor`, {
                     method: 'POST',
                     headers: {
                     'Content-Type': 'application/json',
