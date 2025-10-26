@@ -36,7 +36,7 @@ const CreateVendorForm: React.FC = () => {
         const fetchItems = async () => {
             try {
 
-                const cust: CustomersInterface = await userInfo(customerId)
+                const cust: CustomersInterface = await userInfo()
 
                 setVendor((vnd) => ({
                     ...vnd,
@@ -103,19 +103,20 @@ const CreateVendorForm: React.FC = () => {
                     placeholder="Description"/>
                 
                 <input 
-                    id="Email"
-                    name="Email"
+                    id="email"
+                    name="email"
                     value={vendor.email}
                     onChange={handleChange}
                     type="text" 
                     placeholder="Email"/>
                 
                 <input 
-                    id="number"
-                    name="number"
+                    id="phone"
+                    name="phone"
                     value={vendor.phone}
                     onChange={handleChange}
-                    type="text" 
+                    type="tel" 
+                    // pattern={"[0-9]{3}-[0-9]{3}-[0-9]{4}"}
                     placeholder="Phone number"/>
 
                 

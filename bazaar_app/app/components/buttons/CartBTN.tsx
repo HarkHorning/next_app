@@ -25,15 +25,17 @@ const CartBTN: React.FC = () => {
         const fetchItems = async () => {
             try {
 
-                const res = await fetch(`${url}/cart/cartsizebyid?id=${uniCustId}`);
+                if (typeof signinInfo === "number" || uniCustId === String(signinInfo) || signinInfo !== undefined) {
                 
-                const data: string = await res.text()
+                    const res = await fetch(`${url}/cart/cartsizebyid?id=${uniCustId}`);
                 
-
-                if (Number.isNaN(Number(data))) {
-                    setCartNum(0)
-                } else {
-                    setCartNum(Number(data));
+                    const data: string = await res.text()
+                    
+                    if (Number.isNaN(Number(data))) {
+                        setCartNum(0)
+                    } else {
+                        setCartNum(Number(data));
+                    }
                 }
                                 
             } catch (err: any) {

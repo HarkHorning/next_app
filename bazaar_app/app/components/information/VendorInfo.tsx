@@ -53,6 +53,11 @@ const VendorInfo: React.FC = () => {
      const navigateToSignin = () => {
         router.push('/customer/login');
     };
+
+    if (signinInfo === null || signinInfo === undefined || uniCustId !== String(signinInfo)) {
+
+        navigateToSignin()
+    }
   
     if (loading) return <p>Loading items...</p>;
     
@@ -68,9 +73,7 @@ const VendorInfo: React.FC = () => {
                 </div>
             </div>
         )
-    } else if (signinInfo === null || signinInfo === undefined) {
-
-        navigateToSignin()
+    } else if (signinInfo === null || signinInfo === undefined || uniCustId !== String(signinInfo)) {
 
         return (<div>You must signin</div>)
     }

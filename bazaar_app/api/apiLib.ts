@@ -10,42 +10,11 @@ import { PortfolioInterface } from "@/app/types/modelInter/PortfolioInterface";
 import { ProductInterface } from "@/app/types/modelInter/productInterface";
 import { VendorInterface } from "@/app/types/modelInter/vendorInterface";
 
-let localhostURL: string = "https://bazaar-load-1083711759.us-east-2.elb.amazonaws.com/api";
-// let localhostURL: string = "http://bazaar-load-1083711759.us-east-2.elb.amazonaws.com/api";
+// const localhostURL: string = "https://bazaar-load-1083711759.us-east-2.elb.amazonaws.com/api";
 
-// localhostURL = "";
+const testUrl: string = String(process.env.NEXT_PUBLIC_DB_URL);
 
-// if (typeof window !== 'undefined') {
-//     localhostURL = `${window.location.protocol}//${window.location.host}/api`;
-// }
-
-export const baseURL: string = localhostURL;
-
-// const {signinInfo} = signinCustomContext();
-
-// export let CustomerId: string = "2";
-
-// if (CustomerId === "2") {
-
-//     async function funky() {
-        
-//         const coo = getCookie();
-
-//         try {
-
-//             if (coo !== null) {
-//                 CustomerId = String(coo?.user.id);
-//                 console.log("TESTINGSIIDNSF")
-//             }
-//         } catch (err: any) {
-            
-//             console.log("FAILEDINDNKNSDF")
-
-//             throw new Error(err);
-//         }
-//     }
-//     funky()
-// }
+export const baseURL: string = `${testUrl}/api`;
 
 export let universalCustomerId: string = "2";
 
@@ -53,13 +22,13 @@ export const setUniversalCustomerId = (id: string) => {
     universalCustomerId = id
 }
 
-export async function userInfo(id: string): Promise<CustomersInterface> {
+export async function userInfo(): Promise<CustomersInterface> {
 
     let customer: CustomersInterface = {};
 
     try {
 
-        const res = await fetch(`${baseURL}/customer/self?id=${id}`);
+        const res = await fetch(`${baseURL}/customer/self?id=${universalCustomerId}`);
             // if (!res.ok) {
             //     throw new Error(`HTTP error! status: ${res.status}`)
             // }

@@ -26,7 +26,11 @@ const EditCustomerForm: React.FC = () => {
         const fetchItems = async () => {
             try {
 
-                const customer: CustomersInterface = await userInfo(customerId)
+                if (customerId === "undefined") {
+                    router.push('/customer/login');
+                }
+
+                const customer: CustomersInterface = await userInfo()
 
                 setCustomer(customer)
 

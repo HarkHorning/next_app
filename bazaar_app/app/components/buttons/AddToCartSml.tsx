@@ -1,6 +1,6 @@
 "use client"
 
-import { universalCustomerId } from "@/api/apiLib";
+import { baseURL, universalCustomerId } from "@/api/apiLib";
 import { cartCustomContext, signinCustomContext } from "@/app/context/Context";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -25,16 +25,28 @@ const AddToCartSml: React.FC<prodId> = ({ data }) => {
         const uniCustId: string = universalCustomerId;
         let productId: string = "1";
         if (prodId) {productId = prodId}
+        const url: string = baseURL;
+
+
 
         try {
 
-            if (signinInfo === null || signinInfo === undefined) {
+            // if (uniCustId) {
+            //     alert("Fine")
+            // } else {
+            //     alert("Damn")
+            // }
+
+
+            if (typeof uniCustId !== "string" || uniCustId !== String(signinInfo)) {
                 alert("You need to sign in.")
 
                 router.push("/customer/login")
             } else {
+
+                alert(uniCustId)
             
-                const response = await fetch(`http://localhost:8080/api/cart/additem?ca_id=${uniCustId}&pr_id=${productId}`, {
+                const response = await fetch(`${url}/cart/additem?ca_id=${uniCustId}&pr_id=${productId}`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

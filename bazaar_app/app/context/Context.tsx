@@ -58,7 +58,6 @@ export function ContextProvider({ children }: { children: React.ReactNode }) {
 
     return (
         <CartContext.Provider value={contextCart} >
-
             <SigninContext.Provider value={contextSignin}>
                 {children}
             </SigninContext.Provider>
