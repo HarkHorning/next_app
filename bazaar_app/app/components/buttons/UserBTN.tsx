@@ -24,7 +24,6 @@ const UserBTN: React.FC = () => {
             try {
                 // const session = await formAction();
                 const sessionId = await getCookieId();
-                console.log(sessionId, " TESTININGINGIN")
                 if (!Number.isNaN(Number(signinInfo))) {
                     id = String(signinInfo)
                 }

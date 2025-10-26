@@ -64,7 +64,7 @@ const PortfolioInfo: React.FC<passVendor> = ({vendor}) => {
         if (vendor.customer != null) {
             event.preventDefault();
             try {
-                const response = await fetch(`http://localhost:8080/api/portfolio/createportfolio`, {
+                const response = await fetch(`${baseURL}/portfolio/createportfolio`, {
                     method: 'POST',
                     headers: {
                     'Content-Type': 'application/json',
