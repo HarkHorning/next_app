@@ -42,7 +42,6 @@ const Listings: React.FC = () => {
                 }
                 const data: ListingsInterface[] = await response.json();
 
-                console.log(data)
                 setListings(data);
 
             } catch (err: any) {
