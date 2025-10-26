@@ -33,7 +33,7 @@ const UserBTN: React.FC = () => {
                     setUniversalCustomerId(String(sessionId))
                 }
                 // console.log( cook?.user.id, "TE")
-                const response: CustomersInterface = await userInfo(String(id) || "2");
+                const response: CustomersInterface = await userInfo();
                 setCustomer(response);
             } catch (err: any) {
             //   setError(err.message);
