@@ -51,9 +51,6 @@ const CartBTN: React.FC = () => {
     return (
         <Link href="/customer/cart" className="mx-2 flex items-center relative gap-1.5">
             <p className="text-sm text-foreground font-semibold hover:underline pr-6">Cart</p>
-            {/* <div className="text-md font-bold text-white">
-                {total}
-            </div> */}
             <div className="bg-pink-500 text-white rounded-md w-5 h-5 flex justify-center items-center text-sm font-bold absolute right-0 top-0 ">{cartNum}</div>
         </Link>
     )
