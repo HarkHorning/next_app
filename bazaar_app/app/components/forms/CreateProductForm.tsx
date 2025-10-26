@@ -86,7 +86,7 @@ const CreateProductForm: React.FC = () => {
                 });
 
                 const data = await response.json();
-                console.log('API Response:', data);
+                // console.log('API Response:', data);
                 alert('Success, ' + data.username);
 
                 router.push("/customer/vendor")

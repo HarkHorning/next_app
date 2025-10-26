@@ -14,6 +14,7 @@ const UserBTN: React.FC = () => {
 
     const {signinInfo, setSigninInfo} = signinCustomContext();
     const {cartUpdate} = cartCustomContext();
+    const uniCustId: string = universalCustomerId;
     
     const [customer, setCustomer] = useState<CustomersInterface>()
 
@@ -31,9 +32,22 @@ const UserBTN: React.FC = () => {
                     setSigninInfo(Number(sessionId));
                     setUniversalCustomerId(String(sessionId))
                 }
+
                 // console.log( cook?.user.id, "TE")
                 const response: CustomersInterface = await userInfo();
                 setCustomer(response);
+
+                if (uniCustId !== String(signinInfo) || signinInfo === undefined) {
+
+                    const cust: CustomersInterface = {
+                        username: "User",
+                        firstName: "User",
+                        lastName: "Userson"
+                    }
+                    
+                    setCustomer(cust)
+                }
+
             } catch (err: any) {
             //   setError(err.message);
             } finally {
@@ -42,9 +56,6 @@ const UserBTN: React.FC = () => {
         };
         fetchItems();
     }, [cartUpdate]);
-
-    console.log(customer)
-
 
     return (
         <Link href="/customer" className="flex items-center px-2 w-max py-1">
