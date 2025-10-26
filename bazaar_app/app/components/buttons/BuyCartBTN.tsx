@@ -1,6 +1,6 @@
 'use client'
 
-import { universalCustomerId } from "@/api/apiLib";
+import { baseURL, universalCustomerId } from "@/api/apiLib";
 import { cartCustomContext } from "@/app/context/Context";
 import React from "react";
 
@@ -14,7 +14,7 @@ export default function BuyCartBTN() {
             
             try {
                 
-                const response = await fetch(`http://localhost:8080/api/cart/buycart?ca_id=${uniCustId}`, {
+                const response = await fetch(`${baseURL}/cart/buycart?ca_id=${uniCustId}`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
