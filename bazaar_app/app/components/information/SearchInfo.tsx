@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import BasicImg from "../display/BasicImg";
 import ItemsFilter from "../miniComponents/ItemsFilter";
+import { baseURL } from "@/api/apiLib";
 
 
 
@@ -15,6 +16,7 @@ const SearchInfo: React.FC = () => {
 
     const searchParams = useSearchParams();
     const filter = searchParams.get('filter');
+    const url: string = baseURL;
 
     const [listings, setListings] = useState<ListingsInterface[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
@@ -29,7 +31,7 @@ const SearchInfo: React.FC = () => {
 
                 console.log(filter, listings)
 
-                const response = await fetch(`http://localhost:8080/api/search/searchfor?filter=${filter}`);
+                const response = await fetch(`${url}/search/searchfor?filter=${filter}`);
 
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);

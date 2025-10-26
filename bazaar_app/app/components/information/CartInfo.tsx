@@ -30,7 +30,7 @@ const CartInfo: React.FC = () => {
 
                 console.log(signinInfo, "")
                 
-                if (signinInfo === null || signinInfo === undefined || signinInfo === -1 || signinInfo === 2 || uniCustId == "2") {
+                if (signinInfo === undefined || uniCustId !== String(signinInfo)) {
 
                     router.push("/customer/login")
                 } else {

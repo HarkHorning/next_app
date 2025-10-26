@@ -24,7 +24,7 @@ const OrderInfo: React.FC = () => {
         const fetchItems = async () => {
           try {
 
-                if (signinInfo === null || signinInfo === undefined) {
+                if (signinInfo === null || signinInfo === undefined || id !== String(signinInfo)) {
 
                     router.push("/customer/login")
                 } else {

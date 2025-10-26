@@ -26,7 +26,9 @@ const addToCart: React.FC<prodId> = ({ data }) => {
 
         try {
 
-            if (signinInfo === null || signinInfo === undefined) {
+            if (typeof signinInfo !== "number" || uniCustId !== String(signinInfo)) {
+
+                alert("You need to sign in to add an item to your cart.")
 
                 router.push("/customer/login")
             } else {

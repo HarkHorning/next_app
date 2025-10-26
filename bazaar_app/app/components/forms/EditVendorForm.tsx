@@ -101,29 +101,29 @@ const CreateVendorForm: React.FC = () => {
                     placeholder="Description"/>
                 
                 <input 
-                    id="Email"
-                    name="Email"
+                    id="email"
+                    name="email"
                     value={vendor.email}
                     onChange={handleChange}
                     type="text" 
                     placeholder="Email"/>
                 
                 <input 
-                    id="number"
-                    name="number"
-                    // value={vendor.phone || }
+                    id="phone"
+                    name="phone"
+                    value={vendor.phone}
                     onChange={handleChange}
                     type="tel" 
                     placeholder="Phone number"/>
 
-                
+{/*                 
                 <input  
                     id="published"
                     name="published"
                     checked={vendor.published || false}
                     onChange={handleChange}
                     type="checkbox" 
-                    placeholder="Published"/>
+                    placeholder="Published"/> */}
                 
                 <button 
                     type="submit" 
