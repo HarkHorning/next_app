@@ -10,8 +10,6 @@ import { PortfolioInterface } from "@/app/types/modelInter/PortfolioInterface";
 import { ProductInterface } from "@/app/types/modelInter/productInterface";
 import { VendorInterface } from "@/app/types/modelInter/vendorInterface";
 
-// const localhostURL: string = "https://bazaar-load-1083711759.us-east-2.elb.amazonaws.com/api";
-
 const testUrl: string = String(process.env.NEXT_PUBLIC_DB_URL);
 
 export const baseURL: string = `${testUrl}/api`;

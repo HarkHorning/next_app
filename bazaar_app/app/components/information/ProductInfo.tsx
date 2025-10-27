@@ -55,7 +55,7 @@ const ProductInfo: React.FC = () => {
         <div className="w-full flex-col justify-items-center mt-8">
             
 
-            <div className="w-max py-8 flex gap-4">
+            <div className="w-11/12 py-8 flex gap-4">
                 
                 <div className="flex flex-col gap-2">
 
@@ -80,7 +80,7 @@ const ProductInfo: React.FC = () => {
 
                     <p className="py-2">{product?.productRating}/5 stars</p>
 
-                    <p className="py-2">{product?.description}</p>
+                    <p className="py-2 max-w-3/4">{product?.description}</p>
 
                     <div className="flex gap-2">
 
