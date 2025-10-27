@@ -6,14 +6,14 @@ import Link from "next/link";
 const FeatureBanner: React.FC<StrPassInterface> = ({str}) => {
 
     return (
-        <div className="flex bg-foreground justify-around items-start w-full min-h-64 px-6 py-6 rounded-2xl mt-2">
+        <div className="flex bg-foreground justify-around items-start w-full min-h-64 px-6 py-6 rounded-2xl mt-2 change_display_padding">
 
-            <div className="h-min flex self-center ">
+            <div className="h-min flex self-center change_display_class_sec">
 
                 <BasicImg url="/secondcam.png" style="" wid={280} hei={220} alt="" />
             </div>
 
-            <div className="text-background max-w-1/2 flex flex-col gap-2">
+            <div className="text-background max-w-1/2 flex flex-col gap-2 change_display_class_width">
 
                 <h1 className="text-2xl font-semibold z-10 bg-gradient-to-r from-blue-500 via-green-500 to-red-400 inline-block text-transparent bg-clip-text">{str}</h1>
 
@@ -25,7 +25,7 @@ const FeatureBanner: React.FC<StrPassInterface> = ({str}) => {
 
             </div>
 
-            <div className="relative">
+            <div className="relative change_display_class">
 
                 <BasicImg url="/Lenses.png" style="absolute right-22 top-18" wid={200} hei={180} alt=""  />
 
