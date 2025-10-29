@@ -80,6 +80,8 @@ const SignupForm: React.FC = () => {
                     name="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
+                    pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*]).{8,}"
+                    title="Must contain at least one number, one uppercase and lowercase letter, one special character, and at least 12 or more characters and no more than 20."
                     type="password" 
                     placeholder="Password"/>
                 
@@ -107,13 +109,18 @@ const SignupForm: React.FC = () => {
                     name="phone"
                     value={customer.phone || ""}
                     onChange={handleChange}
-                    type="text" 
-                    placeholder="Phone number"/>
+                    type="tel"
+                    pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                    title="Use the pattern: 123-456-7890"
+                    placeholder="Phone numer"/>
                 
                 <input  
                     required
                     id="address"
                     name="address"
+                    minLength={5} 
+                    maxLength={100}
+                    pattern="[A-Za-z0-9\s,.-]+"
                     value={customer.address || ""}
                     onChange={handleChange}
                     type="text" 

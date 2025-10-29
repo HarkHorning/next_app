@@ -1,9 +1,3 @@
-
-// 'use client'
-
-// import { CartInterface } from "@/app/types/cartInterface";
-import { signinCustomContext } from "@/app/context/Context";
-// import { getCookie } from "@/app/customer/login/page";
 import { CartInterface } from "@/app/types/modelInter/cartInterface";
 import { CustomersInterface } from "@/app/types/modelInter/customerInterface";
 import { PortfolioInterface } from "@/app/types/modelInter/PortfolioInterface";
@@ -27,9 +21,7 @@ export async function userInfo(): Promise<CustomersInterface> {
     try {
 
         const res = await fetch(`${baseURL}/customer/self?id=${universalCustomerId}`);
-            // if (!res.ok) {
-            //     throw new Error(`HTTP error! status: ${res.status}`)
-            // }
+
         customer = await res.json();
 
     } catch (error) {

@@ -23,7 +23,6 @@ const UserBTN: React.FC = () => {
     useEffect(() => {
         const fetchItems = async () => {
             try {
-                // const session = await formAction();
                 const sessionId = await getCookieId();
                 if (!Number.isNaN(Number(signinInfo))) {
                     id = String(signinInfo)
@@ -33,7 +32,6 @@ const UserBTN: React.FC = () => {
                     setUniversalCustomerId(String(sessionId))
                 }
 
-                // console.log( cook?.user.id, "TE")
                 const response: CustomersInterface = await userInfo();
                 setCustomer(response);
 
