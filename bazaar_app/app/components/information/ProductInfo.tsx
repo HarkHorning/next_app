@@ -5,9 +5,7 @@ import React, {useEffect, useState} from "react"
 import { useRouter, useSearchParams } from "next/navigation";
 
 
-// import { CartInterface } from "../types/modelInter/cartInterface";
-import { baseURL, universalCustomerId, userCart, userInfo } from "@/api/apiLib";
-import addToCart from "../buttons/AddToCart";
+import { baseURL } from "@/api/apiLib";
 import { ProductInterface } from "@/app/types/modelInter/productInterface";
 import AddToCart from "../buttons/AddToCart";
 import BasicImg from "../display/BasicImg";
